@@ -14,3 +14,10 @@ globs = ["ASU.+"]
 [[lean_lib]]
 name = "SurfaceEnergies"
 globs = ["SurfaceEnergies", "SurfaceEnergies.+"]
+
+# Palomar compares these separate modules. Neither is a default target.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

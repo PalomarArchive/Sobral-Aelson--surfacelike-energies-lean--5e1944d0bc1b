@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SurfaceEnergies.Palomar.replacement_energy_identity",
+    "SurfaceEnergies.Palomar.oscillation_decay",
+    "SurfaceEnergies.Palomar.universal_regularity",
+    "SurfaceEnergies.Palomar.holder_and_precompact",
+    "SurfaceEnergies.Palomar.exponent_range",
+    "SurfaceEnergies.Palomar.barrier_not_mem",
+    "SurfaceEnergies.Palomar.no_linear_growth",
+    "SurfaceEnergies.Palomar.unbounded_free_boundary_ratio",
+    "SurfaceEnergies.Palomar.small_or_bounded_gradient",
+    "SurfaceEnergies.Palomar.log_lipschitz"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
