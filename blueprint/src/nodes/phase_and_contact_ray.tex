@@ -1,0 +1,34 @@
+\record{32}{phase_and_contact_ray}{Equation (5.2)}{Contact ray}{The phase equation and a ray from a contact point}
+Let $u$ be a local minimizer for (5.1) on a smooth bounded domain $\Omega$, with weak gradient $G$ and $u\ge0$ a.e. There is a continuous representative $f$ on $\Omega$. Set $P=\Omega\cap\{0<f<1\}$ and $F=\partial(\Omega\cap\{f>0\})\cap\Omega$. Equation (5.2) holds in both senses
+\[
+\begin{aligned}
+\int_P G\cdot D\varphi &=\int_P \frac{\varphi}{f}
+&&(\varphi\in C_c^\infty(P)),\\
+f\in C^2(P),\qquad \Delta f &=-1/f &&\text{on }P.
+\end{aligned}
+\]
+For each $z\in F$ choose $0<r<1/2$ with $\overline B_r(z)\subset\Omega$ and $f<1$ in $B_r(z)$. For every $y\in B_{r/4}(z)$ with $f(y)>0$, the distance $\tau=\operatorname{dist}(y,F)$ satisfies
+\[
+0<\tau<r/4,\qquad B_\tau(y)\subset P\cap B_{r/2}(z).
+\]
+There are $b\in F$ with $|y-b|=\tau$ and $a>0$ such that for every $0<s<\tau/e$,
+\[
+\begin{aligned}
+x_s&=b+(s/\tau)(y-b)\in B_{1/2}(z)\cap\Omega,\\
+\operatorname{dist}(x_s,F)&\le s,\qquad f(x_s)\ge a s\sqrt{\ln(\tau/s)}.
+\end{aligned}
+\]
+
+\plan{Proof sketch}
+Apply local regularity at $p=1$ and glue the continuous versions by uniqueness on overlaps. On each test support in $P$, the values of $f$ stay away from both cutoffs. Variations of either sign give the weak identity. Local Poisson estimates first give $C^1$ regularity. Differentiating the reciprocal and applying interior regularity again gives the classical equation.
+
+Continuity and $f(z)=0$ give $r$. Since $\tau\le |y-z|$, minimize distance on the compact set $F\cap\overline B_{r/2}(z)$. The ball $B_\tau(y)$ stays positive by connectedness. Choose $a$ with $C_n a^2\le1$ and $a\tau/e$ below the positive minimum of $f$ on the inner sphere. Then $q\le f$ on both spheres. A positive interior maximum of $q-f$ would give $0\ge\Delta(q-f)\ge1/f-1/q>0$. Evaluate the comparison at $x_s$, where $\tau-|x_s-y|=s$.
+
+\depends
+\edge{09}{smooth_domain}{Use the smooth domain and an interior comparison ball.}
+\edge{08}{local_minimizer}{Take compactly supported variations inside the active phase.}
+\edge{30}{log_moment}{Choose exponent one for the logarithmic potential.}
+\edge{25}{universal_regularity}{Obtain compatible local continuous versions and interior regularity.}
+\edge{31}{annular_barrier}{Compare on both spheres and along the inward ray.}
+\edge{26}{holder_and_precompact}{Use local continuity to keep the solution away from both cutoffs on each test support.}
+\finish

@@ -1,0 +1,17 @@
+\record{40}{log_lipschitz}{Theorem 5.2}{Log-Lipschitz bound}{Log-Lipschitz regularity on the half-ball}
+For each $n$ there is $C_n>0$ such that every local minimizer $u$ on $B_1$ with potential (5.1) and $u\ge0$ a.e. has a representative $f$ equal to $u$ a.e. on $B_1$ and continuous on $B_{1/2}$. With the finite norm $L=\|u\|_{L^2(B_{3/4})}$, for every $x,y\in B_{1/2}$,
+\[
+|f(x)-f(y)|\le C_n(1+L)|x-y|\ln\left(\frac e{|x-y|}\right),
+\]
+where the right side is defined to be zero on the diagonal. Restriction gives the stated dependence on $\|u\|_{L^2(B_1)}$ whenever that norm is finite.
+
+\plan{Proof sketch}
+Use the common representative and $A=K(1+L)$ from the scale estimate. If $0<d=|x-y|<1/8$, take $k\ge1$ with $8^{-(k+1)}\le d<8^{-k}$. This places $y$ in the open ball centered at $x$ even when $d$ is an exact power of $1/8$. Since $8^{-k}\le8d$ and $k\le\ln(1/d)/\ln8$, the estimate gives
+\[
+|f(x)-f(y)|\le CAk8^{-k}\le (8C/\ln8)Ad\ln(e/d).
+\]
+For $1/8\le d<1$, continuity transfers $0\le f\le A/8$ to both points, and $d\ln(e/d)\ge1/8$. Enlarge the dimensional constant to cover both ranges. For $x=y$ both sides vanish by the diagonal convention.
+
+\depends
+\edge{39}{eighth_scale_estimate}{Choose the open scale containing the pair and handle larger distances separately.}
+\finish

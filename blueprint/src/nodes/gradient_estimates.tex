@@ -1,0 +1,53 @@
+\record{22}{gradient_estimates}{Estimates (3.5)–(3.8)}{Scale estimates}{Gradient oscillations and means across scales}
+For every $n\ge 1$ there is $A=A(n)>0$ such that for each $0<p<2$ one can choose $C=C(n,p)\ge 1$ and $K=K(n,p)>0$. For each $\sigma$ satisfying $[A]$ at $p$, extend its weight $\omega$ by the finite value
+\[
+ \omega(1)=1+\int_0^1\sigma(t^\alpha)(1-t)^{n-1}\,dt,
+ \qquad \alpha=\min\{1/p,1\}.
+\]
+For every a.e. nonnegative local minimizer on $B_1$ with $G=Du$, write $\Phi_x$ for its extended gradient oscillation and $m_s=\fint_{B_s(x)}G$ when finite. For $x\in B_{1/2}$, $0<r\le R\le 1$ and $B_R(x)\subseteq B_1$, (3.5) reads
+\[
+ \Phi_x(r)\le C\bigl[(r/R)^{n+1}\Phi_x(R)+R^n\omega(R)\bigr].
+\]
+For the same centers take any finite $M\ge\|G\|_{L^2(B_{1/2}(x))}$ and set $H=\sqrt{K(M^2+1)/|B_1|}$. For $0<r\le 1/2$, (3.6) gives
+\[
+ \Phi_x(r)\le K(M^2+1)r^n\omega(r).
+\]
+If $x\in B_{1/4}$ and $0<s\le 1/2$, some integer $N\ge 0$ has $2^Ns\in[1/4,1/2]$. For every such $N$, (3.7) and (3.8) give
+\[
+\begin{aligned}
+ \sqrt{\frac{\Phi_x(s)}{|B_s(x)|}}
+ &\le \sqrt{\frac{K(M^2+1)\omega(s)}{|B_1|}}
+ = H\sqrt{\omega(s)},\\
+ |m_s|&\le A\left(M+H\sum_{j=0}^{N-1}\sqrt{\omega(2^js)}\right).
+\end{aligned}
+\]
+
+\plan{Proof sketch}
+The substitution in (3.4) handles $s=1$. Translate both lemmas and the barrier to $B=B_S(x)\Subset B_1$. The weak minimum principle gives $h\ge0$ a.e. for the replacement. Indeed, test with a smooth nondecreasing truncation of $h$ vanishing on $[0,\infty)$ and strictly negative on $(-\infty,0)$. The truncation has zero trace and zero gradient a.e., so it vanishes by Poincaré’s inequality. Compare with $h+\psi$, $\psi(y)=(S-|y-x|)^\alpha$. Weak harmonicity cancels the mixed term with $D\psi$. By Lemma 2.1, minimality, $\sigma(h+\psi)\le\sigma(\psi)$ a.e. and polar integration,
+\[
+ \int_B|G-Dh|^2
+ \le 2\int_B\sigma(\psi)+\int_B|D\psi|^2
+ \le C(n,p)S^n\omega(S).
+\]
+Apply Lemma 2.2 at $\beta=1/2$. When $r\le R/2$ take $S=R/2$. The smaller ball is compactly contained even in the tangent case. Enlarge the oscillation to radius $R$, absorbing $2^{n+1}$ into the constant. Enlarge the error by monotonicity of
+\[
+ S^n\omega(S)=\int_0^S\sigma(q^\alpha)(S-q)^{n-1}\,dq
+                      +S^{n+2\alpha-2}.
+\]
+For $R/2<r\le R$, monotonicity of $\Phi_x$ suffices. Infinite outer oscillation makes the bound automatic.
+
+Iterate (3.5) for $\Phi_x(r)/r^n$ at $r=\theta^k/2$ with $0<\theta<1/2$ and $C\theta<1$. Sum geometrically using nonincreasing $\omega\ge 1$ and $\Phi_x(1/2)\le M^2$. Monotonicity fills intermediate radii. Divide by volume and take square roots. Double $s$ until $2^Ns\ge 1/4$. Telescope to any permitted terminal radius, using
+\[
+ |m_t-m_{2t}|\le 2^{n/2}H\sqrt{\omega(2t)}
+                \le 2^{n/2}H\sqrt{\omega(t)}.
+\]
+Cauchy–Schwarz bounds the terminal mean by $|B_{1/4}|^{-1/2}M$, including the empty sum at $N=0$.
+
+\depends
+\edge{08}{local_minimizer}{Test with the perturbed replacement on inner balls.}
+\edge{11}{replacement_energy_identity}{Express the comparison cost as a squared gradient difference.}
+\edge{12}{oscillation_decay}{Choose $\beta=1/2$ to obtain the required decay power.}
+\edge{18}{exponent_range}{Use the zero-trace barrier and monotonicity of the weight.}
+\edge{17}{weight_le_bracket}{Control the endpoint by the same substitution.}
+\edge{21}{extended_oscillation_spec}{Use the mean formula on inner balls and the extended value at tangency.}
+\finish

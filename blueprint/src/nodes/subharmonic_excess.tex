@@ -1,0 +1,18 @@
+\record{38}{subharmonic_excess}{Supporting lemma}{Positive part}{Subharmonicity of the excess above one}
+Let $u$ be a local minimizer for (5.1) on $B_1$ with $u\ge0$ a.e. Its excess $(u-1)_+$ is distributionally subharmonic. For every nonnegative $\varphi\in C_c^\infty(B_1)$,
+\[
+\int_{B_1}(u-1)_+\Delta\varphi\ge0.
+\]
+
+\plan{Proof sketch}
+Take a continuous representative. Variations supported in $\{u>1\}$ give weak harmonicity there. For $\delta>0$ put $q_\delta=(u-1-\delta)_+-(u-1-2\delta)_+$. Cut off $\varphi$ inside $\{u>1\}$ while keeping it unchanged near $\{u>1+\delta\}$ on the interior test domain. Test with $q_\delta$ times this cutoff test. With $G=Du$ this gives
+\[
+\int q_\delta G\cdot D\varphi
+=-\int_{\{1+\delta<u\le1+2\delta\}}\varphi|G|^2\le0.
+\]
+Divide by $\delta$ and use dominated convergence as $\delta$ decreases to zero. Integrate by parts using $D(u-1)_+=\mathbf{1}_{\{u>1\}}G$.
+
+\depends
+\edge{08}{local_minimizer}{Use a compactly supported variation against a nonnegative test.}
+\edge{29}{logPotential}{Above one the potential vanishes.}
+\finish

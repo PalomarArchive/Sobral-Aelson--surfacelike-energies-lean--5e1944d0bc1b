@@ -1,0 +1,18 @@
+\figintro{The comparison annulus}
+\begin{center}
+\begin{tikzpicture}[x=2.8cm,y=2.8cm,font=\sffamily]
+\draw[draw=tealblue,fill=ice] (0,0) circle(1);
+\draw[draw=tealblue,fill=white] (0,0) circle(.63212);
+\draw[slate] (0,0) -- (-.707,.707) node[midway,left]{$\tau$};
+\draw[tealblue] (0,0) -- (-.447,-.447) node[midway,below right]{$R$};
+\draw[slate,dashed] (0,0)--(1,0);
+\draw[sun,very thick,-{Stealth}] (1,0) -- (.79,0);
+\fill (0,0) circle(1.25pt) node[above]{$y$};
+\fill[sun] (.79,0) circle(1.5pt) node[below]{$x_s$};
+\fill[sun] (1,0) circle(1.5pt) node[above right]{$b$};
+\draw[slate] (.447,.447)--(1.3,.75) node[right] {At $R=\tau(1-e^{-1})$, choose $a$ so that $q\le f$.};
+\draw[slate] (.98,-.199)--(1.3,-.54) node[right] {At $\tau$, the barrier vanishes.};
+\node[anchor=west,text=sun] at (1.3,.085) {$|x_s-b|=s$, \quad $|x_s-y|=\tau-s$.};
+\end{tikzpicture}
+\end{center}
+\figend{The contact point $b$ realizes the distance from $y$ to the free boundary. It may differ from the original center $z$. Fix $y$, $b$ and $a$ before decreasing $s$ in \goto{unbounded_free_boundary_ratio}{33}.}

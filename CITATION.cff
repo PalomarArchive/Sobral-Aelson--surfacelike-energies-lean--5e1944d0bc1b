@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the revision of this formalization that you use and cite the mathematical paper separately."
+type: software
+title: "On the regularity of minimizers arising from singular minimal surface-like energies in Lean 4"
+version: "0.1.0"
+license: Apache-2.0
+authors:
+  - family-names: Sobral
+    given-names: Aelson
+keywords:
+  - Lean 4
+  - calculus of variations
+  - free boundaries
+  - elliptic regularity
+references:
+  - type: generic
+    title: "On the regularity of minimizers arising from singular minimal surface-like energies"
+    authors:
+      - family-names: Sobral
+        given-names: Aelson
+      - family-names: Teixeira
+        given-names: Eduardo V.
+      - family-names: Urbano
+        given-names: José Miguel

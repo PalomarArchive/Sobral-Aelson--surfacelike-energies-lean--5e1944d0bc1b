@@ -1,0 +1,17 @@
+\record{15}{has_modulus}{Definition}{Four-term modulus}{The four terms of the modulus}
+Let $p>0$, $0<r\le 1$ and $\alpha=\min\{1/p,1\}$. Require a function $S$ with finite bracket values $S(t)=[\sigma]^p(t^\alpha)\ge 0$ for every $0<t<1$. The modulus relation requires both integrands to be integrable on their indicated open intervals and sets
+\[
+\begin{aligned}
+ m=\varrho(r)
+ &=\int_0^r\frac{\sqrt{S(t)}}{\sqrt t}\,dt
+    +r\int_r^1\frac{\sqrt{S(t)}}{t^{3/2}}\,dt\\
+ &\quad +r^\alpha+r\log(1/r).
+\end{aligned}
+\]
+
+\plan{Reading}
+The moments fix all sampled values of $S$. At $r=1$ the second integral is over the empty set and the logarithmic term vanishes. Pointwise estimates handle coincident points separately with bound zero.
+
+\depends
+\edge{13}{has_bracket}{Sample the same moment at each powered radius.}
+\finish

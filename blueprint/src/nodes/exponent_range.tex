@@ -1,0 +1,17 @@
+\record{18}{exponent_range}{Remark 3.2}{Exponent range}{The exponent range and the barrier competitor}
+For every $n\ge 1$ and $p>0$, put $\alpha=\min\{1/p,1\}$. The power $t^{p-1}$ is integrable on $(0,1)$. If also $p<2$, every $\sigma$ satisfying $[A]$ at $p$ has a nonincreasing weight on $(0,1)$. For the same range $0<p<2$ and every $R>0$, independently of $\sigma$, put $B=B_R(0)$ and
+\[
+ \psi(x)=(R-|x|)^\alpha,\qquad \alpha=\min\{1/p,1\}.
+\]
+Then $\psi\in H^1_0(B)$. For every $u\in H^1(B)$ there exist $h,v\in H^1(B)$ such that $h$ is the unique harmonic replacement of $u$, $v=h+\psi$ a.e. and $v-u\in H^1_0(B)$.
+
+\plan{Proof sketch}
+The scalar integral equals $1/p$ by the antiderivative $t^p/p$. Use (3.4) for weight existence. As $s$ increases, $\sigma(s^\alpha t^\alpha)$ and $s^{2\alpha-2}$ are nonincreasing. The barrier is locally Lipschitz with gradient magnitude $\alpha(R-|x|)^{\alpha-1}$ a.e. Its square is integrable near the sphere since $2\alpha-2>-1$. Smooth compactly supported radial approximations converge pointwise almost everywhere along with their gradients. A square-integrable bound gives simultaneous convergence in $L^2$ and hence zero trace. Take the unique harmonic replacement and add $\psi$. Both $h-u$ and $\psi$ have zero trace, so their sum gives the required competitor.
+
+\depends
+\edge{14}{admissible_at}{Use the shape and moment conditions at a common exponent.}
+\edge{16}{has_weight}{Compare the weight pointwise as the radius increases.}
+\edge{10}{existsUnique_replacement}{Add the barrier to the unique replacement.}
+\edge{05}{zero_trace}{The perturbation must preserve the boundary class.}
+\edge{17}{weight_le_bracket}{Obtain finite weights from the moment estimate.}
+\finish

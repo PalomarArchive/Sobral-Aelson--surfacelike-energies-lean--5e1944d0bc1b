@@ -1,0 +1,15 @@
+\record{06}{is_replacement}{Definition}{Replacement}{The weak Dirichlet problem}
+For $u,h\in H^1(U)$, call $h$ a replacement of $u$ if
+\[
+\int_U \langle Dh,D\varphi\rangle\,dx=0
+\quad\text{for every }\varphi\in C_c^\infty(U)
+\]
+and the scalar difference $h-u$ has zero trace on $U$.
+
+\plan{Reading}
+The equation expresses weak harmonicity. The trace condition fixes the boundary data through approximation in $H^1$. Changes on null sets preserve both conditions. On balls the existence and uniqueness argument below justifies speaking of a single replacement.
+
+\depends
+\edge{05}{zero_trace}{The difference from the input must have zero trace.}
+\edge{03}{H1}{The harmonic equation is posed on a Sobolev class.}
+\finish

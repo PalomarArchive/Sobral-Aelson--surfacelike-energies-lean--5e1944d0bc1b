@@ -1,0 +1,15 @@
+\record{33}{unbounded_free_boundary_ratio}{Local strengthening}{Unbounded ratios}{Arbitrarily large ratios in every neighborhood}
+Let $u$ be a local minimizer for (5.1) on a smooth bounded domain $\Omega$. Assume $u\ge0$ a.e. and $u$ represents a nonzero class modulo a.e. equality on $\Omega$. There is a continuous representative $f$ on $\Omega$ such that, with $F=\partial(\Omega\cap\{f>0\})\cap\Omega$, for every $z\in F$, $\rho>0$ and $L>0$ there exists $x\in B_\rho(z)\cap\Omega$ satisfying
+\[
+x\ne z,\qquad f(x)>0,\qquad
+0<\operatorname{dist}(x,F)<f(x)/L.
+\]
+
+\plan{Proof sketch}
+Use the representative and radius $r$ from the contact construction. The frontier property gives $y$ with $f(y)>0$ and $|y-z|<\min(r/4,\rho/2)$. The entire ray segment lies in $B_\rho(z)$ because $|x_s-y|<\tau\le |y-z|$. This localization allows the nearest point $b$ to differ from $z$.
+
+The coefficient $a$ may depend on $y$ and its contact point, but stays fixed as $s$ varies. Choose $0<s<\tau/e$ so small that $a\sqrt{\ln(\tau/s)}>L$. Then $f(x_s)>Ls\ge L\operatorname{dist}(x_s,F)$. The point lies in the open positive phase, so it has positive distance from $F$ and differs from $z$. The same $f$ works for all centers, radii and thresholds.
+
+\depends
+\edge{32}{phase_and_contact_ray}{Fix the ray before sending the distance to zero.}
+\finish

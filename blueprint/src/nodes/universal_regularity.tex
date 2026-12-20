@@ -1,0 +1,20 @@
+\record{25}{universal_regularity}{Theorem 3.1}{Universal regularity}{The universal modulus of continuity}
+For every $n\ge 1$ and $0<p<2$ there exists $C=C(n,p)>0$ uniform over all $\sigma$ satisfying $[A]$ at $p$ and all a.e. nonnegative local minimizers $u$ on $B_1$. There is a single $f$ equal to $u$ a.e. on $B_1$ and continuous on $B_{1/4}$. Put $L=\|Du\|_{L^2(B_{3/4})}$, finite by local Sobolev membership. For every distinct $x,y\in B_{1/4}$ the modulus in (3.2) exists at $r=|x-y|$ and satisfies
+\[
+ |f(x)-f(y)|\le C(1+L)\varrho(r).
+\]
+The bound at $x=y$ is zero.
+
+\plan{Proof sketch}
+Keep the representative from the weighted estimate. Set $\alpha=\min\{1/p,1\}$. The moment function $S(t)=[\sigma]^p(t^\alpha)$ is nondecreasing and bounded by $[\sigma]^p(1)$, giving measurability and integrability of both terms in (3.2) for $r>0$. Taking square roots in (3.4) gives
+\[
+ \sqrt{\omega_\sigma(t)}
+ \le \alpha^{-1/2}\frac{\sqrt{S(t)}}{\sqrt t}+t^{\alpha-1}.
+\]
+Inserting the first summand into $W$ produces both moment terms with the same factor. The second contributes $r^\alpha/\alpha$ and $r\int_r^1 t^{\alpha-2}\,dt$. For $\alpha<1$ the latter equals $(r^\alpha-r)/(1-\alpha)$. For $\alpha=1$ it is $r\log(1/r)$. Thus $W(r)\le C(p)\varrho(r)$. When $\|Du\|_{L^2(B_1)}$ is finite, monotonicity permits replacing $L$ by that norm with the same constant on $B_{1/4}$.
+
+\depends
+\edge{24}{weight_modulus}{Control both point values on one continuous representative.}
+\edge{17}{weight_le_bracket}{Split the square root of the weight and integrate both terms.}
+\edge{15}{has_modulus}{Identify the resulting four terms with the prescribed modulus.}
+\finish

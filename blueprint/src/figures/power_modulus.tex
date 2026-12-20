@@ -1,0 +1,18 @@
+\figintro{Where the two powers balance}
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=6.25cm,font=\sffamily]
+\draw[-{Stealth},slate] (.955,.45)--(2.085,.45) node[right]{$p$};
+\draw[-{Stealth},slate] (.965,.437)--(.965,1.07) node[above] {Exponent};
+\draw[rulec,dashed] (.965,.83333) node[left,text=ink]{$5/6$}--(1.2,.83333)--(1.2,.45) node[below,text=ink]{$6/5$};
+\foreach \x in {1,2}{\draw[slate] (\x,.46)--(\x,.44) node[below]{$\x$};}
+\draw[sun,densely dashed,domain=1:2,samples=65] plot(\x,{1-.2/\x}) node[right]{$1-1/(5p)$};
+\draw[tealblue,densely dashed,domain=1:2,samples=65] plot(\x,{1/\x}) node[right]{$1/p$};
+\draw[sun,very thick,domain=1:1.2,samples=40] plot(\x,{1-.2/\x});
+\draw[tealblue,very thick,domain=1.2:2,samples=40] plot(\x,{1/\x});
+\draw[ink,fill=white] (1,.8) circle[radius=1.8pt];
+\draw[ink,fill=white] (2,.5) circle[radius=1.8pt];
+\fill[ink] (1.2,.83333) circle[radius=2pt];
+\draw[ink] (1.2,.842)--(1.39,1.00) node[right] {$E(p_*)$};
+\end{tikzpicture}
+\end{center}
+\figend{For the paper's example $\gamma=2/5$, the solid curve shows the smaller exponent on $1<p<2$. Before $p_*=6/5$ the moment limits the estimate. After $p_*$ the barrier limits it. At the intersection the exponent is $5/6$.}

@@ -1,0 +1,13 @@
+\record{41}{harmonicReplacement}{Definition}{Named operator}{The harmonic replacement operator}
+For $n\ge1$, $z\in\mathbb{R}^n$ and $R>0$, the map
+\[
+\mathcal H_{z,R}\colon H^1(B_R(z))\longrightarrow H^1(B_R(z))
+\]
+selects the unique weakly harmonic class with the trace of its input. Write $\mathcal H_R=\mathcal H_{0,R}$.
+
+\plan{Construction}
+For each input, classical choice selects a solution of the weak Dirichlet problem. Existence follows from entry 10. Uniqueness identifies every other solution with this choice, as the characterization below shows.
+
+\depends
+\edge{10}{existsUnique_replacement}{Choose the unique solution on each translated ball.}
+\finish

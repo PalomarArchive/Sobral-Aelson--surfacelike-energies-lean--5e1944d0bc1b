@@ -1,0 +1,17 @@
+\figintro{Why the gradient norm is interior}
+\begin{center}
+\begin{tikzpicture}[x=3.5cm,y=3.5cm,font=\sffamily]
+\draw[slate,densely dashed] (0,0) circle(1);
+\draw[fill=ice,draw=tealblue] (0,0) circle(.75);
+\draw[fill=tealblue!18,draw=tealblue] (0,0) circle(.25);
+\draw[fill opacity=.24,fill=orange!55,draw=sun,thick] (.207,0) circle(.5);
+\fill (0,0) circle(.013) node[below left]{$0$};
+\fill[sun] (.207,0) circle(.013) node[below]{$x$};
+\draw[sun] (.207,0)--(.56,.354) node[midway,above left]{$1/2$};
+\draw[slate] (0,-.75)--(1.10,-.75) node[right]{$B_{3/4}$ contains every comparison ball.};
+\draw[slate] (0,1)--(1.10,1) node[right]{$B_1$ is the domain of minimality.};
+\draw[sun] (.707,0)--(1.10,0) node[right]{$B_{1/2}(x)$ controls all the smaller radii.};
+\draw[tealblue] (-.12,.22)--(.2,.65)--(1.10,.65) node[right]{$B_{1/4}$ contains the evaluation points.};
+\end{tikzpicture}
+\end{center}
+\figend{If $|x|<1/4$ and $|z-x|<1/2$, then $|z|<3/4$. Thus the same finite bound for the gradient works for every center $x\in B_{1/4}$ in \goto{gradient_estimates}{22}. This argument uses only local Sobolev membership.}

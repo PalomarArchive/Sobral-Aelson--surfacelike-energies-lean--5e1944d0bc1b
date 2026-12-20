@@ -1,0 +1,15 @@
+\record{30}{log_moment}{Moment identity}{Logarithmic moment}{Weighted logarithmic moments}
+For every $p>0$ and $0<s\le1$, the moment of (5.1) is finite and satisfies
+\[
+[\sigma]^p(s)=\int_0^s t^{p-1}\ln(1/t)\,dt
+=\frac{s^p}{p}\left(\frac1p+\ln(1/s)\right).
+\]
+In particular $[\sigma]^1(s)=s(1+\ln(1/s))$ and $[\sigma]^1(1)=1$. The potential is admissible at every $0<p<2$.
+
+\plan{Proof sketch}
+Integrate by parts on $(\delta,s)$ with primitive $t^p/p$ for the weight. Both $\delta^p$ and $\delta^p\ln(1/\delta)$ vanish as $\delta$ decreases to zero. Monotone convergence gives the integral on $(0,s)$. The unit moment $1/p^2$ and the shape of $\sigma$ on the two rays give admissibility.
+
+\depends
+\edge{29}{logPotential}{Integrate the truncated logarithm on the positive unit interval.}
+\edge{14}{admissible_at}{The unit moment yields admissibility below two.}
+\finish

@@ -1,0 +1,13 @@
+\record{16}{has_weight}{Definition}{Oscillation weight}{The weight for gradient oscillation}
+For a positive integer $n$, $p>0$, $0<s<1$ and $\alpha=\min\{1/p,1\}$, require the integrand in (3.3) to be integrable on $(0,1)$ and define its associated weight value by
+\[
+ w=\omega_\sigma(s)
+   =\int_0^1\sigma(s^\alpha t^\alpha)(1-t)^{n-1}\,dt+s^{2\alpha-2}.
+\]
+
+\plan{Reading}
+The factor $(1-t)^{n-1}$ comes from measuring distance to the sphere in polar coordinates and equals one in dimension one. Under $[A]$, the last summand gives $\omega_\sigma(s)\ge 1$. The gradient estimates supply a separate endpoint value at $s=1$.
+
+\depends
+\edge{01}{Point}{The radial Jacobian depends on dimension.}
+\finish

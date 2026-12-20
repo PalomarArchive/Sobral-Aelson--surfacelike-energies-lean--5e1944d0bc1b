@@ -1,0 +1,9 @@
+\record{04}{h1_ext}{Supporting lemma}{Gradient uniqueness}{The scalar class determines the gradient}
+For every positive dimension and every set $U$, if $(u,G),(v,H)\in H^1(U)$ and $u=v$ in $L^2(U)$, then the two Sobolev classes agree.
+
+\plan{Proof sketch}
+The graph supplies openness of $U$. Subtract the two weak identities to obtain $\int_U(G_i-H_i)\varphi\,dx=0$ for every smooth compactly supported test. Each difference is locally integrable by Cauchy–Schwarz. The fundamental lemma for distributions on open sets gives $G_i=H_i$ almost everywhere. Taking the union of finitely many exceptional sets gives equality in vector $L^2$, hence equality of the pairs.
+
+\depends
+\edge{03}{H1}{Subtract the weak equations to identify both gradient classes.}
+\finish

@@ -1,0 +1,31 @@
+\record{39}{eighth_scale_estimate}{Iteration lemma}{Scale iteration}{Interior bounds and oscillation at successive scales}
+There are dimensional constants $C,K>0$ with the following property. Let $u$ minimize locally for (5.1) on $B_1$ with weak gradient $G$ and $u\ge0$ a.e. There is a function $f$ equal to $u$ a.e. on $B_1$ and continuous on $B_{3/4}$. The numbers $L=\|u\|_{L^2(B_{3/4})}$ and $M=\|u\|_{L^2(B_{7/8})}$ are finite. With $A=K(1+L)$,
+\[
+\|u\|_{L^\infty(B_{3/4})}\le K(1+M)/8,\qquad
+\|u\|_{L^\infty(B_{5/8})}\le A/8.
+\]
+For every $z\in B_{1/2}$ and integer $k\ge1$, put $r=8^{-k}$, $a=Akr$ and
+\[
+v_k(x)=f(z+rx)/a,\qquad H_k(x)=(r/a)G(z+rx).
+\]
+Then $v_k\in H^1(B_1)$ with weak gradient $H_k$ and minimizes locally for $t\mapsto(r/a)^2\sigma(at)$ on $B_1$. For all $x\in B_r(z)$,
+\[
+|f(x)-f(z)|\le CAkr.
+\]
+
+\plan{Proof sketch}
+Local regularity gives one continuous version throughout $B_1$. Apply the submean estimate to $(f-1)_+$ at radius $1/16$ inside each ball of radius $1/8$, then Cauchy–Schwarz. For $s=5/8,3/4$ this yields
+\[
+\|u\|_{L^\infty(B_s)}\le C_n(1+\|u\|_{L^2(B_{s+1/8})}).
+\]
+Choose $K\ge8\max(1,C_n)$ with $K^2\varepsilon_0\ge1+\ln8$. Transport every signed competitor and its zero-trace difference by the affine substitution. The energy factor $a^2 r^{n-2}$ cancels, and local Sobolev membership gives the rescaled pair.
+
+Continuity gives $0\le v_1\le1$. The threshold holds since $(1+k\ln8)/(A^2k^2)\le\varepsilon_0$. Continuous representatives agree on overlaps. Each step with $\sup_{B_{1/8}}v_j\le1/8$ propagates normalization by $v_{j+1}(x)=8jv_j(x/8)/(j+1)$. If all steps before $k$ are small, then $0\le f\le Akr$ on $B_r(z)$. Otherwise the first failure $j<k$ bounds $|G|$ a.e. by $CAj$ on $B_{8^{-(j+1)}}(z)$. The $W^{1,\infty}$ estimate on this convex ball gives $|f(x)-f(z)|\le CAj|x-z|\le CAkr$.
+
+\depends
+\edge{38}{subharmonic_excess}{Bound the initial supremum by a local scalar norm.}
+\edge{37}{small_or_bounded_gradient}{At each step propagate smallness or stop with a gradient bound.}
+\edge{08}{local_minimizer}{Transport every interior comparison under dilation.}
+\edge{25}{universal_regularity}{Work with a common continuous representative.}
+\edge{30}{log_moment}{Verify the hypothesis for local regularity.}
+\finish

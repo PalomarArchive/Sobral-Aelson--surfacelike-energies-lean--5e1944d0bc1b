@@ -1,0 +1,38 @@
+\clearpage
+\section*{Reading the proofs}
+On each relatively compact open set $U\Subset\Omega$ compare the energy
+\[
+  \mathcal J_{\sigma}(u;U)
+    =\int_U\left(\tfrac12|Du|^2+\sigma(u)\right)\,dx
+\]
+with that of every signed Sobolev competitor having the same trace. The minimizer has finite energy on $U$. Each competing cost must be defined. A cost of $+\infty$ permits comparison, while $-\infty$ rules out minimality. Section~3 imposes $[A]$ at the indicated exponent.
+
+\subsection*{A common starting point}
+The unique harmonic replacement has the trace of the minimizer. By
+\go{replacement_energy_identity}{Lemma~2.1}, twice the drop in the kinetic part of $\mathcal J_\sigma$ equals the squared $L^2$ distance between the gradients. A positive barrier added to the replacement controls the cost of the singular potential. \go{oscillation_decay}{Lemma~2.2} then separates the decay of the gradient oscillation from this comparison error.
+
+\subsection*{Two interior estimates}
+The gradient norm $\|Du\|_{L^2(B_{3/4})}$ enters \go{universal_regularity}{Theorem~3.1}. Harmonic replacement controls the oscillation of $Du$. Summing the changes of averages gives a continuous representative and a modulus determined by the potential. For the power potential $t^{-\gamma}$ on the positive ray, $\gamma\in(0,2)$, \go{power_modulus}{optimizing the moment parameter} gives the exponent $2/(2+\gamma)$.
+
+For the logarithmic potential, \go{log_lipschitz}{Theorem~5.2} uses $\|u\|_{L^2(B_{3/4})}$. Subharmonicity controls the initial size. At each smaller scale, either the values stay small or the gradient becomes bounded on an inner ball.
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\small]
+\foreach \r/\c in {3.2/ice,2.4/tealblue!16,1.6/tealblue!28,.8/tealblue!46}{
+  \draw[fill=\c,draw=tealblue,line width=.75pt] (0,0) circle (\r);}
+\fill[ink] (0,0) circle (1.3pt);
+\foreach \r/\h/\t/\desc in {3.2/2.64/{B_1}/{Local comparison domain},2.4/1.32/{B_{3/4}}/{Interior data for the two estimates},1.6/0/{B_{1/2}}/{Theorem 5.2\enspace Log-Lipschitz continuity},.8/-1.32/{B_{1/4}}/{Theorem 3.1\enspace Universal modulus}}{
+   \draw[slate,line width=.5pt] ({sqrt(\r*\r-(\h*.5)^2)},{\h*.5}) --(4,\h)--(4.42,\h);
+   \fill[ink] ({sqrt(\r*\r-(\h*.5)^2)},{\h*.5}) circle(1.35pt);
+   \node[anchor=west,text=tealblue] at (4.5,\h){$\t$};
+   \node[anchor=west] at (5.85,\h){\desc};}
+\end{tikzpicture}
+\end{center}
+\subsection*{Continuous representatives and the free boundary}
+Use positive integer dimensions, Euclidean open balls and Lebesgue measure. Each pointwise assertion uses one continuous representative on the indicated region. The free boundary is relative to $\Omega$. Near each interior free-boundary point, annular comparisons give positive points where the ratio of the function to the distance from the free boundary is arbitrarily large. The \go{unbounded_free_boundary_ratio}{local ratio estimate} in every neighborhood implies the half-ball statement of \go{no_linear_growth}{Theorem~5.1}.
+
+\subsection*{Unique solvability and the operator}
+Both lemmas in Section~2 identify their witness uniquely. The last four entries use \go{existsUnique_replacement}{unique solvability} to construct the operator, characterize it by its trace and equation, and recover both lemmas for the named operator.
+
+\subsection*{Conventions and links}
+The 44 entries cover 16 definitions and 28 proved statements. Headings give Lean names in \texttt{SurfaceEnergies}. Blue links under \emph{Uses} point to earlier entries and explain their mathematical role. These links follow the argument, including applications and equivalent formulations. The interactive edition also gives the exact Lean declarations.
+\clearpage

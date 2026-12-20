@@ -1,0 +1,14 @@
+\record{20}{extended_oscillation}{Definition}{Extended oscillation}{Oscillation on a ball with possibly infinite energy}
+For any vector field $G$ on $\mathbb{R}^n$, center $x$ and radius $s>0$, set
+\[
+ \Phi_x(s)=\inf_{a\in\mathbb{R}^n}
+   \|G-a\|_{L^2(B_s(x))}^2\ \in [0,\infty].
+\]
+Use the extended norm, assigning infinity when the field has no measurable version up to null sets.
+
+\plan{Reading}
+This definition makes sense even on a ball tangent to the boundary of $B_1$, where local Sobolev data need not give a finite mean. Restricting each constant approximation to a smaller concentric ball shows that $\Phi_x$ is nondecreasing.
+
+\depends
+\edge{01}{Point}{Take the infimum over constant Euclidean vectors.}
+\finish

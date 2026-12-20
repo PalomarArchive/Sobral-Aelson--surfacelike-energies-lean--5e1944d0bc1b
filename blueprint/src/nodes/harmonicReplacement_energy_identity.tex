@@ -1,0 +1,14 @@
+\record{43}{harmonicReplacement_energy_identity}{Operator form of Lemma 2.1}{Operator identity}{The energy identity for harmonic replacement}
+For all $n\ge1$, $R>0$ and $\psi\in H^1(B_R)$ put $h=\mathcal H_R(\psi)$. Then
+\[
+\int_{B_R}|D\psi-Dh|^2\,dx
+=\int_{B_R}\bigl(|D\psi|^2-|Dh|^2\bigr)\,dx .
+\]
+
+\plan{Proof sketch}
+Take the witness $k$ in the relational energy identity. Its equivalence applied at $k$ gives the replacement property by reflexivity. The characterization identifies $k$ with $h$ in $H^1$, so their gradient classes agree in both integrands. Conversely, use $h$ itself as the relational witness. The characterization supplies the required equivalence for every candidate, and the displayed equality supplies the energy clause.
+
+\depends
+\edge{42}{is_replacement_iff_eq_harmonicReplacement}{Identify the witness with the named value.}
+\edge{11}{replacement_energy_identity}{Transfer the relational identity.}
+\finish

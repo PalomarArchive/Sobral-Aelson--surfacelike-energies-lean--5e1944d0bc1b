@@ -1,0 +1,27 @@
+\record{28}{power_modulus}{Section 4}{Optimal exponent}{Optimizing the exponent}
+Let $0<\gamma<2$. For each $\max\{1,\gamma\}<p<2$, the power potential satisfies $[A]$ at $p$. There is $C_{p,\gamma}>0$ such that for $0<s\le1$,
+\[
+\begin{aligned}
+ [\sigma_\gamma]^p(s)&=\frac{s^{p-\gamma}}{p-\gamma},\\
+ \varrho(s)&\le C_{p,\gamma}(s^{1-\gamma/(2p)}+s^{1/p})
+ \le 2C_{p,\gamma}s^{E(p)},\\
+ E(p)&=\min\{1-\gamma/(2p),1/p\}.
+\end{aligned}
+\]
+The unique maximizer on this interval is $p_*=1+\gamma/2$ and $E(p_*)=2/(2+\gamma)$.
+
+\plan{Proof sketch}
+Direct integration gives the moment. The first integrand of (3.2) becomes $t^{-\gamma/(2p)}/\sqrt{p-\gamma}$ and the tail integrand gains a factor $t^{-1}$. Integrating gives the first power of $s$ above. The factor $s^{1-1/p}\ln(1/s)$ stays bounded. The increasing and decreasing exponents cross at $p_*$ strictly inside the interval.
+
+Let $u\ge0$ a.e. be a local minimizer on $B_1$ for this potential. Theorem 3.1 at $p_*$ gives a continuous version $f$ on $B_{1/4}$ satisfying
+\[
+ |f(x)-f(y)|\le C_{n,\gamma}(1+\|Du\|_{L^2(B_{3/4})})|x-y|^{2/(2+\gamma)}.
+\]
+This last step combines two entries. The maximization concerns the displayed family of bounds. The paper credits the sharp exponent for the PDE to De Silva and Savin.
+
+\depends
+\edge{27}{powerPotential}{Integrate the specified power law.}
+\edge{14}{admissible_at}{Check admissibility in the open range of exponents.}
+\edge{15}{has_modulus}{Evaluate and balance the two powers of the radius.}
+\edge{25}{universal_regularity}{Apply the optimized scalar bound to the minimizer in the final application.}
+\finish

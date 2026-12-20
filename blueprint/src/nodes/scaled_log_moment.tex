@@ -1,0 +1,12 @@
+\record{35}{scaled_log_moment}{Scaling lemma}{Scaled moment}{The unit moment after rescaling}
+For $0<r\le1/2$ and $a>0$, set $d=r^2/a^2$, $q=d\ln(e/r)$ and $\Sigma(t)=d\sigma(at)$ with $\sigma$ from (5.1). If $q\le1$, then $r\le a$, $\Sigma$ is admissible at $p=1$ and
+\[
+[\Sigma]^1(1)\le d\bigl(1+\max(\ln(1/a),0)\bigr)\le q.
+\]
+
+\plan{Proof sketch}
+Since $\ln(e/r)\ge1$, one has $d\le1$ and $a\ge r$. Substitute $s=at$ and use the cutoff at $1$. The moment is $(d/a)[\sigma]^1(\min(a,1))$, equal to $d(1+\ln(1/a))$ for $a\le1$ and $d/a$ for $a>1$. This proves both bounds. Positive rescaling preserves the required shape on each ray.
+
+\depends
+\edge{30}{log_moment}{Split the integral at the cutoff after changing variables.}
+\finish

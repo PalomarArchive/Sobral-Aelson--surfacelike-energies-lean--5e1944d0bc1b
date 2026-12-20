@@ -1,0 +1,28 @@
+\record{26}{holder_and_precompact}{Remark 3.1}{Compactness}{Half-power continuity and locally uniform compactness}
+Fix $n\ge 1$ and $0<p<2$. One $C=C(n,p)>0$ works for every $\sigma$ satisfying $[A]$ at $p$. With $b=[\sigma]^p(1)$ the modulus exists and
+\[
+ \varrho(r)\le C(1+\sqrt b)\sqrt r,\qquad 0<r\le 1.
+\]
+Every a.e. nonnegative local minimizer on $B_1$ has one representative $f=u$ a.e. there, continuous on $B_{1/4}$, and a finite $A\ge 0$ with
+\[
+ |f(x)-f(y)|\le A\sqrt{|x-y|},\qquad x,y\in B_{1/4}.
+\]
+Whenever $M=\|Du\|_{L^2(B_1)}$ is finite, the same $A$ satisfies $A\le C(1+M)(1+\sqrt b)$.
+
+Let $u_k\in H^1(B_1)$ be a.e. nonnegative local minimizers for $\sigma_k$ satisfying $[A]$ at the common $p$. If
+\[
+ \sup_k\left(\sqrt{\|u_k\|_2^2+\|Du_k\|_2^2}
+                    +[\sigma_k]^p(1)\right)<\infty
+\]
+with both norms on $B_1$, then each $u_k$ has a continuous representative $f_k$ on $B_1$. The family $\{f_k\}$ has compact closure in $C(B_1,\mathbb{R})$ with the topology of uniform convergence on compact subsets.
+
+\plan{Proof sketch}
+Put $\alpha=\min\{1/p,1\}$ and $S(t)=[\sigma]^p(t^\alpha)$. Use $S(t)\le b$ to bound the two integrals in (3.2) together by $4\sqrt{br}$. Also $\alpha>1/2$ and $\sqrt r\log(1/r)$ is bounded. Apply Theorem 3.1 with its interior norm and enlarge $C$ for both bounds.
+
+On $B_R(a)\Subset B_1$ rescale to $u_k(a+Rz)$ with potential $R^2\sigma_k$. Change of variables transports competitors and multiplies the gradient norm by $R^{1-n/2}$ and the moment by $R^2$. The resulting local estimates are uniform in $k$. Continuous versions agree on overlaps by a.e. equality. The local modulus gives equicontinuity. On a small ball $B_r(x)$ with common Hölder constant $A$, each $|f_k(x)|$ is bounded by $|B_r(x)|^{-1/2}\|u_k\|_2+A\sqrt r$. These pointwise bounds and equicontinuity give compact closure by Arzelà–Ascoli in the compact-open topology.
+
+\depends
+\edge{25}{universal_regularity}{Use the same estimate after rescaling on inner balls.}
+\edge{14}{admissible_at}{Use the uniform unit moment to bound both integral terms.}
+\edge{03}{H1}{The sequence carries a full global Sobolev bound.}
+\finish

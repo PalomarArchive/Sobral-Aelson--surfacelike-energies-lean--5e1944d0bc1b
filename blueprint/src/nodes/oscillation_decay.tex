@@ -1,0 +1,28 @@
+\record{12}{oscillation_decay}{Lemma 2.2}{Oscillation decay}{Decay of gradient oscillation}
+For $n\ge1$ and $0<\beta<1$ there is $C=C(n,\beta)>0$ such that for every $R>0$ and $\psi\in H^1(B_R)$ there exists $h\in H^1(B_R)$ with the following properties. A class $k\in H^1(B_R)$ replaces $\psi$ exactly when $k=h$. Write
+\[
+\begin{aligned}
+\Phi_s(v)&=\int_{B_s}\left|Dv-\fint_{B_s}Dv\,dx\right|^2dx,\\
+E&=\int_{B_R}|D\psi-Dh|^2\,dx .
+\end{aligned}
+\]
+For every $0<r\le R$,
+\[
+\Phi_r(\psi)\le C(r/R)^{n+2\beta}\Phi_R(\psi)+CE.
+\]
+
+\plan{Proof sketch}
+Fix the unique replacement. Since the mean minimizes squared error among constants, comparison with the other gradient's mean gives
+\[
+\Phi_r(\psi)\le 2\Phi_r(h)+2E,\qquad
+\Phi_R(h)\le 2\Phi_R(\psi)+2E .
+\]
+Write $\theta=r/R$. Subtract from $h$ an affine function with slope equal to the mean of $Dh$ on $B_R$. The difference is still weakly harmonic. For $\theta\le1/12$, quadratic decay of the mean-square gradient error gives a slope $b$ with
+\[
+\fint_{B_r}|Dh-b|^2\le C_n\theta^2\fint_{B_R}\left|Dh-\fint_{B_R}Dh\right|^2.
+\]
+Minimize the left side over constants and multiply by $|B_r|$. The volume ratio gives $\Phi_r(h)\le C_n\theta^{n+2}\Phi_R(h)$. If $\theta>1/12$, use the same slope on both balls and enlarge the constant to cover $12^{n+2}$. Since $\theta^{n+2}\le\theta^{n+2\beta}\le1$, the two comparisons above finish the estimate with one constant.
+
+\depends
+\edge{10}{existsUnique_replacement}{Choose a single harmonic comparison at the outer radius.}
+\finish

@@ -1,0 +1,17 @@
+\record{44}{harmonicReplacement_oscillation_decay}{Operator form of Lemma 2.2}{Operator decay}{Oscillation decay for harmonic replacement}
+Given $n\ge1$ and $0<\beta<1$, there exists $C=C(n,\beta)>0$ such that for every $R>0$, $\psi\in H^1(B_R)$ and $0<r\le R$, with $h=\mathcal H_R(\psi)$,
+\[
+\begin{aligned}
+\Phi_s(\psi)&=\int_{B_s}\left|D\psi-\fint_{B_s}D\psi\,dx\right|^2dx,\\
+\Phi_r(\psi)&\le C(r/R)^{n+2\beta}\Phi_R(\psi)\\
+&\quad+C\int_{B_R}|D\psi-Dh|^2\,dx .
+\end{aligned}
+\]
+
+\plan{Proof sketch}
+Keep the constant from the relational estimate. For fixed $R,\psi$, its witness satisfies the replacement condition by its own equivalence. The characterization identifies it with $h$ before any inner radius is chosen. Substitute in the error integral once for all radii. Conversely, choose $h$ as the witness, attach the characterization for every candidate, and retain the entire family of inequalities with the same constant.
+
+\depends
+\edge{42}{is_replacement_iff_eq_harmonicReplacement}{Identify the same witness before choosing any inner radius.}
+\edge{12}{oscillation_decay}{Transfer the estimate with the same constant.}
+\finish

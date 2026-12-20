@@ -1,0 +1,17 @@
+\record{31}{annular_barrier}{Barrier lemma}{Annular barrier}{A radial barrier and its boundary values}
+There is a constant $C_n>0$ such that for every $y\in\mathbb{R}^n$ and $\tau,a>0$, setting $R=\tau(1-e^{-1})$, there is a continuous function $q$ on $R\le |x-y|\le\tau$. Its values on the inner and outer spheres are $a\tau/e$ and $0$, respectively. In the open annulus $q$ is $C^2$ and, with $d=\tau-|x-y|$, satisfies
+\[
+q(x)=a d\sqrt{\ln(\tau/d)}>0,\qquad q(-\Delta q)\le C_n a^2.
+\]
+
+\plan{Proof sketch}
+Set $\ell=\ln(\tau/d)$. The formula extends continuously since $d\sqrt{\ell}\to0$ at the outer sphere and $\ell=1$ at the inner sphere. Radial differentiation gives
+\[
+\frac{q(-\Delta q)}{a^2}=
+\frac12+\frac1{4\ell}+(n-1)\frac d{\tau-d}\left(\ell-\frac12\right).
+\]
+Use $\ell\ge1$, $d\ell\le\tau/e$ and $\tau-d\ge R$ to get $3/4+(n-1)/(e-1)\le n$. Thus one may take $C_n=n$.
+
+\depends
+\edge{01}{Point}{Differentiate the distance away from the center.}
+\finish

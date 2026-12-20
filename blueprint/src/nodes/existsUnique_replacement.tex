@@ -1,0 +1,19 @@
+\record{10}{existsUnique_replacement}{Existence and uniqueness}{Unique solution}{Unique harmonic replacement on every ball}
+For every $n\ge 1$, $z\in\mathbb{R}^n$, $R>0$ and $u\in H^1(B)$ with $B=B_R(z)$, there exists exactly one $h\in H^1(B)$ satisfying
+\[
+\Delta h=0\quad\text{weakly in }B,\qquad h-u\in H^1_0(B).
+\]
+
+\plan{Proof sketch}
+Choose any unit vector $d$. Test the affine function $\langle d,x-z\rangle$ against $w^2$ for $w\in C_c^\infty(B)$. Integration by parts in direction $d$ gives
+\[
+\int_B w^2=-2\int_B\langle d,x-z\rangle w\,\partial_d w.
+\]
+Cauchy–Schwarz gives $\|w\|_2\le2R\|Dw\|_2$, also in dimension one. Approximation extends the estimate to $H^1_0(B)$.
+
+Minimize $\int_B|Du+Dw|^2$ over zero-trace perturbations. The parallelogram identity applied to midpoints forces the gradients of a minimizing sequence to be Cauchy. Poincaré gives convergence of the perturbations in $L^2$, and closure preserves zero trace. Vary the minimizing sum by smooth tests to get the harmonic equation. The difference of two solutions has zero trace and is weakly harmonic. Testing by approximations to that difference gives zero gradient, and the same bound forces the scalar difference to vanish.
+
+\depends
+\edge{06}{is_replacement}{Solve the weak problem on a ball.}
+\edge{04}{h1_ext}{Identify the full class once the scalar functions agree.}
+\finish

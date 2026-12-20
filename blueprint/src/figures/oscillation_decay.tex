@@ -1,0 +1,19 @@
+\figintro{One replacement for the whole family of radii}
+\begin{center}
+\begin{tikzpicture}[x=2.55cm,y=2.55cm,font=\sffamily]
+\draw[draw=tealblue,fill=ice] (0,0) circle(1);
+\draw[draw=tealblue,fill=white] (0,0) circle(.08333);
+\draw[draw=sun,fill=sand] (0,0) circle(.045);
+\fill (0,0) circle(1pt);
+\draw[sun] (0,0)--(.045,0)--(.42,.25) node[right]{$r$};
+\draw[tealblue] (0,0)--(.059,-.059)--(.30,-.39);
+\node[below] at (.3,-.39) {$R/12$};
+\draw[slate] (0,0)--(-.707,.707) ;
+\node at (-.57,.23) {$R$};
+\node[anchor=west] at (1.35,.69) {\textbf{Small radii}\qquad $0<r\le R/12$};
+\node[anchor=west] at (1.35,.33) {$\Phi_r(h)\le C_n(r/R)^{n+2}\Phi_R(h)$};
+\node[anchor=west] at (1.35,-.32) {\textbf{Large radii}\qquad $R/12<r\le R$};
+\node[anchor=west] at (1.35,-.68) {$\Phi_r(h)\le \Phi_R(h)\le 12^{n+2}(r/R)^{n+2}\Phi_R(h)$};
+\end{tikzpicture}
+\end{center}
+\figend{The comparison error $E$ uses the full outer ball. The factor $12^{n+2}$ allows the same choice of constant to cover the second range.}

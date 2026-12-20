@@ -1,0 +1,6 @@
+{
+  "name": "surface-energies-blueprint",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": { "katex": "0.16.22", "@viz-js/viz": "3.25.0" }
+}

@@ -1,0 +1,12 @@
+/.lake/
+/blueprint/node_modules/
+/blueprint/print/
+/blueprint/src/*.aux
+/blueprint/src/*.log
+/blueprint/src/*.out
+/blueprint/src/*.toc
+/blueprint/src/*.fls
+/blueprint/src/*.fdb_latexmk
+__pycache__/
+*.pyc
+.DS_Store

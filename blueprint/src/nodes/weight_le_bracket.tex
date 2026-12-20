@@ -1,0 +1,19 @@
+\record{17}{weight_le_bracket}{Estimate (3.4)}{Weight comparison}{Bounding the weight by the moment}
+For every $n\ge 1$, $\sigma$ satisfying $[A]$ at $p$, and $0<s<1$, both values in (3.4) exist and are finite. With $\alpha=\min\{1/p,1\}$ they satisfy
+\[
+ \omega_\sigma(s)\le \frac{[\sigma]^p(s^\alpha)}{\alpha s}
+                        +s^{2\alpha-2}.
+\]
+
+\plan{Proof sketch}
+Restrict the moment at one to $(0,s^\alpha)$. Bound $(1-t)^{n-1}$ by one and substitute $q=s^\alpha t^\alpha$ in the larger integral,
+\[
+ \int_0^1\sigma(s^\alpha t^\alpha)\,dt
+ =\frac{1}{\alpha s}\int_0^{s^\alpha}\sigma(q)q^{1/\alpha-1}\,dq.
+\]
+Since $1/\alpha\ge p$ and $0<q<1$, the integrand on the right is bounded by $\sigma(q)q^{p-1}$. Nonnegativity gives integrability and the claimed estimate at once.
+
+\depends
+\edge{14}{admissible_at}{Dominate the transformed integrand by the finite moment.}
+\edge{16}{has_weight}{Separate the radial integral from the gradient cost.}
+\finish

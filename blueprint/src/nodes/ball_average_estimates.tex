@@ -1,0 +1,16 @@
+\record{23}{ball_average_estimates}{Estimates (3.9)–(3.10)}{Average comparisons}{Two comparisons of scalar averages}
+There is one $C=C(n)>0$ for every ball $B=B_s(x)$, $s>0$, and every $u\in H^1(B)$. Write $u_t=\fint_{B_t(x)}u$ for $0<t\le s$. Then (3.9) and (3.10) are
+\[
+\begin{aligned}
+ \fint_B\fint_B |u(z)-u(y)|\,dz\,dy
+ &\le Cs\fint_B |Du|,\\
+ |u_s-u_{s/2}|&\le Cs\fint_B |Du|.
+\end{aligned}
+\]
+
+\plan{Proof sketch}
+Insert $u_s$ between the two values to bound the double mean by $2\fint_B|u-u_s|$. Apply the $L^1$ Poincaré inequality on $B$. Averaging $u-u_s$ over the half-radius ball costs at most $2^n\fint_B|u-u_s|$, giving the second estimate. For $x\in B_{1/4}$ and $s\le 1/2$, compact containment in $B_1$ supplies these Sobolev data.
+
+\depends
+\edge{03}{H1}{Apply the ball Poincaré inequality to the weak gradient.}
+\finish

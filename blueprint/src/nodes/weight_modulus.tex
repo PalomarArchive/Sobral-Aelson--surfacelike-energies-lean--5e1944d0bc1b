@@ -1,0 +1,26 @@
+\record{24}{weight_modulus}{Supporting theorem}{Integral estimate}{From oscillation to a continuous representative}
+For every $n\ge 1$ and $0<p<2$ there is $C=C(n,p)>0$. Each $\sigma$ satisfying $[A]$ at $p$ has a weight $\omega\ge 1$ on $(0,1)$ shared by all its a.e. nonnegative local minimizers on $B_1$. For each such $u$, let $L=\|Du\|_{L^2(B_{3/4})}<\infty$. There is one $f=u$ a.e. on $B_1$, continuous on $B_{1/4}$. For $x,y\in B_{1/4}$ at distance $r>0$, put $g=\sqrt{\omega}$. Both integrands are integrable on the indicated intervals and
+\[
+\begin{aligned}
+ W(r)&=\int_0^r g(t)\,dt+r\int_r^1\frac{g(t)}{t}\,dt,\\
+ |f(x)-f(y)|&\le C(1+L)W(r).
+\end{aligned}
+\]
+Use zero on the diagonal.
+
+\plan{Proof sketch}
+Put $\alpha=\min\{1/p,1\}$. By (3.4), $g(t)\le C(p)\sqrt{[\sigma]^p(1)/t}+t^{\alpha-1}$, so $g$ is integrable. Hence $W(r)=\int_0^1\min(1,r/t)g(t)\,dt$ is increasing and continuous with $W(0)=0$. At $x\in B_{1/4}$ and $0<s\le 1/2$, use (3.7) and (3.8) with $M=L$, since $B_{1/2}(x)\subseteq B_{3/4}$ and $\sqrt{1+L^2}\le 1+L$. Bound each dyadic term after the first by the preceding interval's logarithmic average of $g$. This yields
+\[
+ \fint_{B_s(x)}|Du|
+ \le C(1+L)\left(g(s)+\int_s^1\frac{g(t)}t\,dt\right).
+\]
+Sum (3.10) over $s_i=r2^{-i}$. Monotonicity gives $\sum_i s_i g(s_i)\le 2\int_0^r g$. For the tails use Tonelli and $\sum_{s_i\le t}s_i\le 2\min(r,t)$. Differentiation bounds the difference between a Lebesgue value and its radius $r$ mean by $C(1+L)W(r)$.
+
+For $r\le 1/8$, compare both means on the midpoint ball of radius $3r/2$ by (3.9), using $rg(r)\le W(r)$. Extend continuously from dense Lebesgue points and retain $u$ outside $B_{1/4}$. For larger distances subdivide the segment into four equal parts and use $4W(r/4)\le 4W(r)$.
+
+\depends
+\edge{22}{gradient_estimates}{Telescope gradient means from the terminal radius.}
+\edge{23}{ball_average_estimates}{Compare nested averages and the two overlapping balls.}
+\edge{17}{weight_le_bracket}{Integrability permits the passage to a continuous version.}
+\edge{18}{exponent_range}{Use the nonincreasing weight in the dyadic sums.}
+\finish

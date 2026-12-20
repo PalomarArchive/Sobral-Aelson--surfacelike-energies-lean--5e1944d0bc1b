@@ -1,0 +1,18 @@
+\record{21}{extended_oscillation_spec}{Estimate (3.5)}{Variance formula}{Recovery of the mean formula}
+For $B=B_s(x)$ with $s>0$ and any vector field $G$, if $G\in L^2(B)$ then $G$ and $|G-m|^2$ are integrable on $B$, where
+\[
+ m=\fint_B G(y)\,dy,\qquad
+ \Phi_x(s)=\int_B |G-m|^2\,dy.
+\]
+If $G\notin L^2(B)$, then $\Phi_x(s)=\infty$.
+
+\plan{Proof sketch}
+The ball has finite positive volume. In the finite case use Cauchy–Schwarz, then expand about $m$. Since $\int_B(G-m)=0$,
+\[
+ \int_B |G-a|^2=\int_B |G-m|^2+|B|\,|m-a|^2.
+\]
+The minimum occurs at $a=m$. If $G\notin L^2(B)$, a finite approximation would give a contradiction by adding back the constant.
+
+\depends
+\edge{20}{extended_oscillation}{Minimize the squared error, including the infinite case.}
+\finish

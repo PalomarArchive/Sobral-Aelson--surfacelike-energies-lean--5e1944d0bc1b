@@ -1,0 +1,12 @@
+\figintro{When does the iteration stop?}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,arr/.style={-{Stealth},slate},
+block/.style={rounded corners=3pt,fill=ice,draw=tealblue,minimum width=6.85cm,minimum height=1.25cm,align=center}]
+\node[block] (a) at (0,0) {At $j<k$, is $\sup_{B_{1/8}}v_j\le 1/8$?};
+\node[block] (b) at (-3.9,-2.35) {Normalize the next scale\\$0\le v_{j+1}\le j/(j+1)$ on $B_1$.};
+\node[block,fill=sand,draw=sun] (c) at (3.9,-2.35) {Use the gradient alternative\\$|G|\le CAj$ a.e. on $B_{8^{-(j+1)}}(z)$.};
+\draw[arr] (a.south)--(-3.9,-1.32) node[pos=.72,above] {Yes}--(b.north);
+\draw[arr] (a.south)--(3.9,-1.32) node[pos=.72,above] {No}--(c.north);
+\end{tikzpicture}
+\end{center}
+\figend{The left branch preserves the hypotheses for \goto{small_or_bounded_gradient}{37}. The right branch settles all subsequent radii at once, because $B_{8^{-k}}(z)$ lies inside the ball carrying the gradient bound.}

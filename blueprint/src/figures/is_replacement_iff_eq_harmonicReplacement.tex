@@ -1,0 +1,13 @@
+\figintro{Two formulations of the harmonic lemmas}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,box/.style={rounded corners=4pt,draw=tealblue,fill=ice,minimum width=4.45cm,minimum height=1.06cm},arr/.style={-{Stealth},slate}]
+\node[box] (a) at (0,0) {\goto{existsUnique_replacement}{10}\quad Unique solvability};
+\node[box] (b) at (-5,-2) {\goto{replacement_energy_identity}{11}\quad Relational identity};
+\node[box] (c) at (5,-2) {\goto{oscillation_decay}{12}\quad Relational decay};
+\node[box,draw=sun,fill=sand] (h) at (0,-2) {\goto{harmonicReplacement}{41–42}\quad Map and criterion};
+\node[box,draw=sun,fill=sand] (u) at (-5,-4) {\goto{harmonicReplacement_energy_identity}{43}\quad Operator identity};
+\node[box,draw=sun,fill=sand] (v) at (5,-4) {\goto{harmonicReplacement_oscillation_decay}{44}\quad Operator decay};
+\foreach \s/\t in {a/b,a/c,a/h,b/u,c/v,h/u,h/v}{\draw[arr](\s)--(\t);}
+\end{tikzpicture}
+\end{center}
+\figend{Here the arrows show the order of construction. The relational results suffice for Section 3. Each lower result uses the characterization to transfer an estimate to the named operator.}

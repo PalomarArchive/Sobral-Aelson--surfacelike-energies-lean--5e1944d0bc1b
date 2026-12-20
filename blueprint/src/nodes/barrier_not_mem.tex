@@ -1,0 +1,13 @@
+\record{19}{barrier_not_mem}{Remark 3.2 / necessity}{Barrier obstruction}{Failure of the same barrier at and above the endpoint}
+For every $n\ge 1$, $p\ge 2$ and $R>0$ there is no $w\in H^1(B_R(0))$ equal a.e. to $(R-|x|)^\alpha$ with $\alpha=\min\{1/p,1\}$.
+
+\plan{Proof sketch}
+On $R/2<|x|<R$ the weak gradient would agree locally with the classical gradient. Polar integration bounds its squared norm below by a positive multiple of
+\[
+ \int_0^{R/2} t^{2\alpha-2}\,dt.
+\]
+Here $\alpha=1/p\le 1/2$, giving logarithmic divergence at $p=2$ and power divergence above it. Adding any $H^1$ replacement cannot repair this barrier, since subtraction would restore its $H^1$ membership.
+
+\depends
+\edge{03}{H1}{A nonintegrable squared radial derivative rules out membership.}
+\finish

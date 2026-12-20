@@ -1,0 +1,43 @@
+\record{36}{scaled_comparison}{Supporting theorem}{Harmonic comparison}{Harmonic approximation and the scaled equation}
+There are dimensional constants $0<\varepsilon\le1$ and $C,c>0$. Take $0<r\le1/2$, $a>0$, $d=r^2/a^2$, $q=d\ln(e/r)\le\varepsilon$. Let $v$ minimize locally on $B_1$ for $\Sigma(t)=d\sigma(at)$, with weak gradient $G$ and $0\le v\le1$ a.e. Then $r\le a$ and $[\Sigma]^1(1)\le\varepsilon$.
+
+Put $U=B_{1/2}$ and $D=B_{1/4}$. There is a weakly harmonic $h\in H^1(U)$ with $h-v\in H^1_0(U)$. Take $f=v$ a.e. on $B_1$ and $g=h$ a.e. on $U$, continuous on $B_{1/3}$ and $U$ respectively, with $0\le g\le1$. They satisfy
+\[
+\begin{aligned}
+\int_U|G-Dh|^2&\le Cq,\qquad \|G\|_{L^2(B_{3/8})}\le C,\\
+{[f]}_{C^{0,1/2}(B_{1/3})}&\le C,\qquad
+\sup_D|f-g|\le C\varepsilon^{1/(2n+2)}.
+\end{aligned}
+\]
+If $f>1/8$ somewhere in $B_{1/8}$, then $\sup_{B_{1/8}}g\ge1/16$, $f\ge c$ on $D$ and $\|G\|_{L^\infty(B_{1/8})}\le C$. In this same positive branch set $R=(d/f)\mathbf{1}_{\{af<1\}}$ on $D$. There are $H_i\in L^1_{\mathrm{loc}}(D)$ such that for every $\varphi\in C_c^\infty(D)$,
+\[
+\begin{aligned}
+\int_D G\cdot D\varphi&=\int_D R\varphi,\qquad
+\int_D H_i\varphi=-\int_D G_i\partial_i\varphi,\\
+\sum_i H_i&=-R\ \text{a.e.},\qquad
+\|R\|_{L^\infty(D)}\le Cd\le C.
+\end{aligned}
+\]
+
+\plan{Proof sketch}
+Use the scaled moment bound and the maximum principle for $h$. With $\delta=1/2-|x|$, the competitor $w=h+(r/a)\delta$ has the same trace and $aw\ge r\delta$ a.e. Orthogonality and minimality give
+\[
+\int_U |G-Dh|^2\le d|U|+2d\int_U\ln(1/(r\delta))\le C_n q.
+\]
+Interior harmonic estimates now bound $\|G\|_{L^2(B_{3/8})}$. Apply the Hölder estimate at $p=1$ on balls of radius $1/24$ centered in $B_{1/3}$. Their quarter-balls control close pairs and $0\le f\le1$ controls other pairs. Poincaré's inequality gives $\|f-g\|_{L^2(U)}\le C_n\sqrt{\varepsilon}$. Averaging at radius $\varepsilon^{1/(n+1)}/16$ gives the approximation. For small $\varepsilon$, transfer the large value to $g$ and Harnack's lower bound to $f$.
+
+For nonnegative tests, one-sided variations stay positive and yield
+\[
+\int_D R\varphi\le\int_D G\cdot D\varphi
+\le\int_{D\cap\{af\le1\}}(d/f)\varphi.
+\]
+Thus $-\Delta f$ has bounded density. Interior $W^{2,2}$ regularity supplies $H_i=\partial_iG_i$. Apply the Sobolev level set property to $f$ at $1/a$, then $G_i$ at zero. Thus $G=0$ and $H_i=0$ a.e. on $\{af=1\}$, proving the strict cutoff. Interior Poisson estimates bound $G$.
+
+\depends
+\edge{35}{scaled_log_moment}{Control the moment of the rescaled potential.}
+\edge{11}{replacement_energy_identity}{Use the energy identity for the half-ball harmonic replacement.}
+\edge{08}{local_minimizer}{Compare against the positive perturbation.}
+\edge{26}{holder_and_precompact}{Convert the interior gradient and moment bounds into uniform continuity.}
+\edge{29}{logPotential}{Differentiate on the positive phase and treat the contact level separately.}
+\edge{18}{exponent_range}{At $p=1$ the distance to the sphere has zero trace.}
+\finish

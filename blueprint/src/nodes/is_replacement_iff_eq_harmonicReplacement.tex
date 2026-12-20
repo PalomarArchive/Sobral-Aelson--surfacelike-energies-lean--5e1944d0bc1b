@@ -1,0 +1,15 @@
+\record{42}{is_replacement_iff_eq_harmonicReplacement}{Characterization}{Characterization}{The trace and the weak equation}
+For $n\ge1$, $z\in\mathbb{R}^n$, $R>0$, $B=B_R(z)$ and all $u,h\in H^1(B)$,
+\[
+\bigl(\Delta h=0\ \text{weakly in }B,\ h-u\in H^1_0(B)\bigr)
+\iff h=\mathcal H_{z,R}(u).
+\]
+
+\plan{Proof sketch}
+Extract both defining conditions from the witness used by the operator. Any class satisfying those conditions equals the selected one by uniqueness on this ball. Conversely, substitute the selected class into both conditions. Equality here concerns the full Sobolev class, so the characterization also determines the weak gradient.
+
+\depends
+\edge{41}{harmonicReplacement}{Identify the selected value on each input.}
+\edge{06}{is_replacement}{State the exact weak equation and trace relation.}
+\edge{10}{existsUnique_replacement}{Uniqueness identifies every solution with the selected class.}
+\finish

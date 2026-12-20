@@ -1,0 +1,14 @@
+\record{05}{zero_trace}{Definition}{Zero trace}{Zero trace by simultaneous approximation}
+A scalar function $f$ has zero trace on $U$ if some $(w,Q)\in H^1(U)$ satisfies $w=f$ almost everywhere on $U$ and, for every $\varepsilon>0$, some test $\varphi$ in $U$ satisfies
+\[
+\|w-\varphi\|_{L^2(U)}+\|Q-D\varphi\|_{L^2(U)}<\varepsilon.
+\]
+
+\plan{Reading}
+This describes $H^1_0(U)$ without assigning boundary values to a representative. Uniqueness of weak gradients identifies $Q$ for any given Sobolev pair representing $f$. The sum bound controls both errors. Conversely, if the same test makes both errors less than $\varepsilon/2$, their sum is less than $\varepsilon$.
+
+\depends
+\edge{03}{H1}{Approximate a scalar class and its gradient at once.}
+\edge{02}{is_test}{One smooth test must control both errors.}
+\edge{04}{h1_ext}{Identify the approximated gradient for a given scalar class.}
+\finish

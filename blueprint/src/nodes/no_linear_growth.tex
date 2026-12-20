@@ -1,0 +1,17 @@
+\record{34}{no_linear_growth}{Theorem 5.1}{No linear growth}{Failure of linear growth at each free boundary point}
+Let $\Omega\subset\mathbb{R}^n$ be a smooth bounded domain. Let $u$ be a local minimizer for (5.1) on $\Omega$. Assume $u\ge0$ a.e. and $u$ represents a nonzero class modulo a.e. equality on $\Omega$. There is a continuous representative $f$ on $\Omega$ such that for each $z$ in the interior free boundary
+\[
+F=\partial(\Omega\cap\{f>0\})\cap\Omega
+\]
+there is no $L>0$ for which
+\[
+f(x)\le L\operatorname{dist}(x,F)
+\quad\text{for every }x\in B_{1/2}(z)\cap\Omega.
+\]
+
+\plan{Proof sketch}
+Take the representative supplied by the local ratio estimate. Fix $z\in F$ first and then any $L>0$. Apply the estimate with $\rho=1/2$ and this $L$. Its positive point lies in the required intersection and violates the inequality strictly. The distance uses all of $F$, including when the nearest contact point differs from the chosen center. The argument applies to each interior center even if its half-ball crosses the domain boundary. When $F$ is empty the assertion about centers holds vacuously.
+
+\depends
+\edge{33}{unbounded_free_boundary_ratio}{Use radius one half for each candidate linear bound.}
+\finish

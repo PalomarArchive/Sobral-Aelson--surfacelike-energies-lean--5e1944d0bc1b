@@ -1,0 +1,142 @@
+% Typesetting adapted for SurfaceEnergies from the ASU blueprint. See NOTICE.md.
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,mathtools,mathrsfs,esint}
+\usepackage{microtype,needspace,booktabs,xcolor}
+\definecolor{ink}{HTML}{183F6F}
+\definecolor{note}{HTML}{3E5870}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=ink,bookmarksdepth=2,
+  pdftitle={On the regularity of minimizers arising from singular minimal surface-like energies | Lean blueprint},
+  pdfauthor={Aelson Sobral}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+
+% The same entry sources supply the print edition and the offline reader.
+\newcommand{\stepno}{}
+\newtheorem*{statement}{\stepno}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition \thesubsection}
+\newtheorem*{observation}{\stepno}
+\newcommand{\go}[2]{\hyperref[node:#1]{#2}}
+\newcommand{\paperlink}[3]{\go{#1}{#2}&\go{#1}{#3}&\pageref{node:#1}\\}
+\newcommand{\spread}[2]{} % Chapter and heading for the interactive edition.
+\newcommand{\entry}[2]{%
+  \par\Needspace{9\baselineskip}%
+  \subsection{\texorpdfstring{\texttt{\detokenize{#1}}}{\detokenize{#1}}}\label{node:#1}%
+  \hfill{\footnotesize\color{note}Entry #2}\par\nobreak}
+\newcommand{\record}[5]{%
+  \entry{#2}{#1}%
+  \renewcommand{\stepno}{#3}%
+  \def\defname{Definition}%
+  \def\currenttag{#3}%
+  \def\kind{statement}%
+  \ifx\currenttag\defname\def\kind{definition}\fi
+  \ifnum#1=18 \def\kind{observation}\fi
+  \ifnum#1=26 \def\kind{observation}\fi
+  \ifnum#1=19 \renewcommand{\stepno}{Remark 3.2, necessity}\fi
+  \ifnum#1=28 \renewcommand{\stepno}{Application in Section 4}\fi
+  \ifnum#1=42 \renewcommand{\stepno}{Characterization}\fi
+  \ifnum#1=43 \renewcommand{\stepno}{Operator form of Lemma 2.1}\fi
+  \ifnum#1=44 \renewcommand{\stepno}{Operator form of Lemma 2.2}\fi
+  \edef\startkind{\noexpand\begin{\kind}}%
+  \edef\endkind{\noexpand\end{\kind}}%
+  \startkind[#5]\ignorespaces}
+\newif\ifhasedge
+% Consume the last paragraph break before the dependency list so that the
+% proof environment can place its end mark on the final line.
+\long\def\plan#1#2\par\depends{%
+  \endkind
+  \ifx\currenttag\defname\noindent\ignorespaces #2\par
+  \else\begin{proof}[#1]#2\end{proof}\fi
+  \par\nobreak\begingroup\small\raggedright\hasedgefalse\ignorespaces}
+\newcommand{\edge}[3]{\ifhasedge\quad\else
+  \noindent\emph{Uses}\enspace\hasedgetrue\fi\go{#2}{#1}\enspace #3\ignorespaces}
+\newcommand{\finish}{\par\endgroup}
+
+% Shared palette for the diagrams.
+\colorlet{tealblue}{ink}
+\colorlet{slate}{note}
+\colorlet{rulec}{note!60}
+\colorlet{ice}{ink!6}
+\definecolor{sun}{HTML}{8A401E}
+\colorlet{sand}{sun!8}
+\let\goto\go
+\newcommand{\sansb}{\bfseries}
+\newcommand{\insight}[2]{\par\medskip\noindent\emph{#1.} #2\par}
+\newcommand{\figintro}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}
+  \small{\centering\textsc{#1}\par}\smallskip}
+\newcommand{\figend}[1]{\par\smallskip\noindent #1\par\end{minipage}\par\medskip}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\allowdisplaybreaks[1]
+\title[Blueprint of the Lean formalization]{On the regularity of minimizers arising from singular minimal surface-like energies\\[4pt] Blueprint of the Lean formalization}
+\author{Aelson Sobral}
+\author{Eduardo V. Teixeira}
+\author{Jos\'e Miguel Urbano}
+\thanks{The names above identify the authors of the paper. Lean~4 formalization and blueprint by Aelson Sobral.}
+\begin{document}
+\begin{abstract}
+Harmonic replacement yields a modulus of continuity for nonnegative local minimizers of energies with a singular potential. For negative powers, optimizing the exponent in the weighted moment gives an explicit Hölder bound. For the truncated logarithmic potential, linear growth fails at each interior free boundary point, while the minimizer is locally log-Lipschitz continuous.
+
+This blueprint presents the definitions, statements and proof outlines for the eight numbered results and their supporting arguments. It records the two interior norms separately and explains how unique solvability gives the harmonic replacement operator.
+\end{abstract}
+\maketitle
+\tableofcontents
+\bigskip
+\begin{center}
+\textsc{Results in paper order}\par\medskip
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Paper & Statement & Page\\
+\midrule
+\paperlink{replacement_energy_identity}{Lemma 2.1}{The Dirichlet energy identity}
+\paperlink{oscillation_decay}{Lemma 2.2}{Decay of gradient oscillation}
+\paperlink{universal_regularity}{Theorem 3.1}{The universal modulus}
+\paperlink{holder_and_precompact}{Remark 3.1}{Continuity and compactness}
+\paperlink{exponent_range}{Remark 3.2}{The barrier and its limiting exponent}
+\paperlink{no_linear_growth}{Theorem 5.1}{Failure of linear growth at the free boundary}
+\paperlink{small_or_bounded_gradient}{Lemma 5.1}{The alternative for the scaled problem}
+\paperlink{log_lipschitz}{Theorem 5.2}{Log-Lipschitz continuity}
+\bottomrule
+\end{tabular*}}
+\end{center}
+\input{guide}
+\input{contents}
+
+\bigskip
+\begin{center}
+\textsc{Index of supporting lemmas and applications}\par\medskip
+{\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Entry & Statement & Page\\
+\midrule
+\paperlink{h1_ext}{04}{Uniqueness of the weak gradient}
+\paperlink{existsUnique_replacement}{10}{Existence and uniqueness of harmonic replacement}
+\paperlink{weight_le_bracket}{17}{Bounding the weight by the moment}
+\paperlink{barrier_not_mem}{19}{Failure of the barrier at and above the endpoint}
+\paperlink{extended_oscillation_spec}{21}{The mean formula for oscillation}
+\paperlink{gradient_estimates}{22}{Gradient oscillations and means across scales}
+\paperlink{ball_average_estimates}{23}{Two comparisons of scalar averages}
+\paperlink{weight_modulus}{24}{The estimate in terms of the weight}
+\paperlink{power_modulus}{28}{Optimizing the exponent for negative powers}
+\paperlink{log_moment}{30}{Weighted logarithmic moments}
+\paperlink{annular_barrier}{31}{A radial barrier and its boundary values}
+\paperlink{phase_and_contact_ray}{32}{The phase equation and the contact ray}
+\paperlink{unbounded_free_boundary_ratio}{33}{Unbounded ratios in every neighborhood}
+\paperlink{scaled_log_moment}{35}{The unit moment after rescaling}
+\paperlink{scaled_comparison}{36}{Harmonic approximation and the scaled equation}
+\paperlink{subharmonic_excess}{38}{Subharmonicity of the excess above one}
+\paperlink{eighth_scale_estimate}{39}{The iteration at successive scales}
+\bottomrule
+\end{tabular*}}
+\end{center}
+\end{document}

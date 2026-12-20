@@ -1,0 +1,13 @@
+\record{03}{H1}{Definition}{Weak gradient}{The graph of the weak gradient}
+An element of $H^1(U)$ requires $U$ open and consists of classes $(u,G)\in L^2(U)\times L^2(U,\mathbb{R}^n)$ satisfying
+\[
+\int_U u\,\partial_i\varphi\,dx=-\int_U G_i\varphi\,dx
+\]
+for every test $\varphi$ in $U$ and every coordinate $i$. Write $Du=G$.
+
+\plan{Reading}
+The integrals depend only on the classes modulo equality almost everywhere. Testing the directional weak derivative identity on the coordinate vectors gives this graph on each inner set. Conversely, expand a direction in that basis and sum the identities to recover the directional formulation for any representatives.
+
+\depends
+\edge{02}{is_test}{Test each coordinate derivative on smooth compactly supported functions.}
+\finish

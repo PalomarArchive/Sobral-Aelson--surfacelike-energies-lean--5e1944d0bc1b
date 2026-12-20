@@ -1,0 +1,15 @@
+\figintro{How the first scale is normalized}
+\begin{center}
+\begin{tikzpicture}[x=3.3cm,y=3.3cm,font=\sffamily]
+\foreach \r/\c in {.875/ice,.75/tealblue!13,.625/tealblue!22,.5/tealblue!34}{
+\draw[tealblue,fill=\c] (0,0) circle(\r);}
+\fill[ink] (0,0) circle(1.2pt);
+\draw[sun,thick,fill=sand,fill opacity=.6] (.45,0) circle(.125);
+\fill[sun] (.45,0) circle(1.3pt) node[below,inner sep=1pt]{$z$};
+\foreach \r/\h/\t/\desc in {.875/.88/{7/8}/{auxiliary norm $M$},.75/.48/{3/4}/{norm $L$ fixes $A$, supremum uses $M$},.625/-.48/{5/8}/{supremum at most $A/8$},.5/-.88/{1/2}/{all centers and evaluation points}}{
+\draw[slate] ({sqrt(\r*\r-(\h*.37)^2)},{\h*.37})--(1.12,\h)--(1.24,\h) node[right]{$B_{\t}$\quad\desc};}
+\draw[sun] (.575,0)--(1.24,0) node[right]{$B_{1/8}(z)$\quad first rescaling};
+\end{tikzpicture}
+\end{center}
+\figend{For $z\in B_{1/2}$, one has $B_{1/8}(z)\subset B_{5/8}$. The inner supremum estimate uses $L$ alone, so $M$ drops out of the final bound. The submean estimate and both radii are recorded in \goto{eighth_scale_estimate}{39}.}
+\insight{The exact endpoints}{A distance of $1/64$ uses the open ball of radius $1/8$, whereas a distance of $1/8$ enters the large-distance estimate. This convention avoids using any estimate on the boundary of its ball.}

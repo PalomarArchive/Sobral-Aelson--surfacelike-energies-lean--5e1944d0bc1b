@@ -1,0 +1,17 @@
+\record{37}{small_or_bounded_gradient}{Lemma 5.1}{Scale alternative}{Small values or a bounded weak gradient}
+For each $n$ there exist $\varepsilon_0,C>0$ such that whenever $0<r\le1/2$, $a>0$ and
+\[
+\frac{r^2}{a^2}\ln(e/r)\le\varepsilon_0,
+\]
+the following holds. Let $v$ be a local minimizer in $B_1$ with weak gradient $G$ for the potential $t\mapsto (r^2/a^2)\sigma(at)$, where $\sigma$ is given by (5.1). Assume $0\le v\le1$ a.e. in $B_1$. There is a function $f$ equal to $v$ a.e. on $B_1$ and continuous on $B_{1/8}$ such that
+\[
+\sup_{B_{1/8}} f\le1/8
+\quad\text{or}\quad \|G\|_{L^\infty(B_{1/8})}\le C.
+\]
+
+\plan{Proof sketch}
+Choose the dimensional threshold and bound from harmonic comparison before fixing either scaling parameter. Apply that comparison with the same $v,G,r,a$ and restrict its continuous representative to the smaller ball. If the pointwise bound fails, some point of $B_{1/8}$ has $f(x)>1/8$. The comparison then gives the positive lower bound on $B_{1/4}$, where the bounded Poisson source yields the essential gradient bound on $B_{1/8}$. Both cases use the same representative, and the replacement requires $H^1$ only on the interior half-ball.
+
+\depends
+\edge{36}{scaled_comparison}{When smallness fails, use the positive lower bound and the gradient estimate.}
+\finish

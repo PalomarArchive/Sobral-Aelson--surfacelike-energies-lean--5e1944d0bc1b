@@ -1,0 +1,16 @@
+\record{07}{has_energy}{Definition}{Signed energy}{The graph of the signed energy}
+Given $U\subseteq\mathbb{R}^n$, a potential $\sigma\colon\mathbb{R}\to\mathbb{R}$, a scalar field $f$ and a vector field $g$, set
+\[
+\begin{aligned}
+F(x)&=\tfrac12|g(x)|^2+\sigma(f(x)),\\
+P&=\int_U\max(F,0)\,dx,\qquad N=\int_U\max(-F,0)\,dx .
+\end{aligned}
+\]
+The energy relation holds at $e\in[-\infty,+\infty]$ precisely when $F$ is measurable up to a null set for Lebesgue measure restricted to $U$, at least one of $P,N$ is finite, and $e=P-N$.
+
+\plan{Reading}
+Apply the signed integral convention to the whole density. If both masses are infinite, no energy value exists. The Sobolev conditions on $f$ and $g$ enter separately in comparisons.
+
+\depends
+\edge{01}{Point}{The density uses the Euclidean squared norm and Lebesgue volume.}
+\finish

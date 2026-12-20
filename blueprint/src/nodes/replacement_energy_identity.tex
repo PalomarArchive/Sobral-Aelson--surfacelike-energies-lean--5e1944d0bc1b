@@ -1,0 +1,18 @@
+\record{11}{replacement_energy_identity}{Lemma 2.1}{Dirichlet identity}{The exact Dirichlet energy gap}
+For $n\ge 1$, $R>0$ and $\psi\in H^1(B_R)$ there exists $h\in H^1(B_R)$ with the following properties. For each $k\in H^1(B_R)$, $k$ replaces $\psi$ if and only if $k=h$. Moreover,
+\[
+\int_{B_R}|D\psi-Dh|^2\,dx
+=\int_{B_R}\bigl(|D\psi|^2-|Dh|^2\bigr)\,dx .
+\]
+
+\plan{Proof sketch}
+Take the unique solution on the ball centered at zero. Its defining conditions give the reverse implication by substitution, and uniqueness gives the forward implication. Since $w=\psi-h$ belongs to $H^1_0(B_R)$, choose smooth compactly supported tests approaching $w$ in both norms. The weak gradient of the approximated scalar difference is $D\psi-Dh$ by linearity and uniqueness. Cauchy–Schwarz bounds the pairing of $Dh$ with the gradient error by the product of their $L^2$ norms. Hence the test identities pass to
+\[
+\int_{B_R}\langle Dh,Dw\rangle\,dx=0 .
+\]
+Expand $|Dh+Dw|^2$ and integrate. All three terms are integrable by square integrability, and the mixed term vanishes. This proves the exact identity with the same replacement in both integrals.
+
+\depends
+\edge{10}{existsUnique_replacement}{Fix the unique solution for this input and radius.}
+\edge{05}{zero_trace}{Approximate the difference by test functions in the weak equation.}
+\finish
