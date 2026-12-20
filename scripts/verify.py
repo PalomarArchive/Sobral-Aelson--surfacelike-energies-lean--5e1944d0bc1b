@@ -21,7 +21,7 @@ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 SOURCE = '5cadef1d394c4652721e3ec7132940d20578324dbaad039b6f36d47d095242bd'
 GRAPH = '00ec09fa2c51a62d0d03316aa5ccb8357e499c65cb83c67a07195deffe5926fd'
 PINS = {
-    'lakefile.toml': '55736ce6d20df70dfd80c9a4f97c14d7dcd54cf45255383f5347b9cbc1a1d0c6',
+    'lakefile.toml': 'e0382397f5ac8f7bce39e7bdda42265ff2436fc3a2fad63b8d4f875b97fc4562',
     'lake-manifest.json': '3f075e7ee242d3fb5389787c4c93de525b02dda49bd9d9d774885e29f271868c',
     'lean-toolchain': 'ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c',
     'tests/Interfaces.lean': '06c3550df348d700d6aa158468627051bdd072e060e0e6a83622ae64b7424193',
@@ -91,7 +91,9 @@ def inventory():
     run('lake', '--no-cache', '--no-build', 'build')
     for suffix in SUFFIXES:
         expected = {LIB / (n.replace('.', '/') + suffix) for n in names}
-        require(set(LIB.rglob('*' + suffix)) == expected, f'Unexpected {suffix} inventory')
+        # The optional Comparator targets are separate from both audited libraries.
+        optional = {LIB / (name + suffix) for name in ('Challenge', 'Solution')}
+        require(set(LIB.rglob('*' + suffix)) - optional == expected, f'Unexpected {suffix} inventory')
     print('Verified 282 modules, nine dependency revisions and the release inputs.', flush=True)
     return names
 

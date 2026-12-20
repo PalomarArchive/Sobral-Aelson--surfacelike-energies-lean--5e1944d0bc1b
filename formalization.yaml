@@ -1,0 +1,195 @@
+version: v0.4
+
+project:
+  name: On the regularity of minimizers arising from singular minimal surface-like energies
+  authors: [Aelson Sobral]
+  responsible_maintainers: [Aelson Sobral]
+  license: Apache-2.0
+  description: >-
+    How fast can a minimizer grow away from its zero set when the potential
+    becomes singular near zero? For nonnegative local minimizers of the
+    Dirichlet energy plus a nonnegative potential that vanishes on nonpositive
+    inputs and is nonincreasing on the positive half-line, a weighted
+    integrability condition yields an explicit interior modulus
+    of continuity. The formalization covers harmonic replacement, the range
+    of exponents for the comparison barrier, Hölder regularity and local
+    compactness. It also treats negative powers and the truncated logarithm.
+    In the logarithmic case, the ratio of the minimizer to the distance from
+    its free boundary is unbounded near every interior free-boundary point,
+    yet a rescaling argument gives the interior modulus r log(e/r).
+
+classification:
+  arxiv: [math.AP, math.OC]
+  msc2020: [49N60, 49Q05, 35R35, 35A21]
+
+sources:
+  - title: On the regularity of minimizers arising from singular minimal surface-like energies
+    authors: [Aelson Sobral, Eduardo V. Teixeira, José Miguel Urbano]
+    type: paper
+    relationship: formalizes
+    id: "sha256:98442d4c6a1fee9c4ced04c049000bc234d891f36ab699741d5f5e15f20c43b0"
+    location: Sections 2–5
+    author_endorsement: participated
+    note: >-
+      Aelson Sobral participated as formalizer. The hash identifies the
+      manuscript used for numbering and statements, which is excluded from
+      this repository. José Miguel Urbano lists the paper as forthcoming in
+      Transactions of the American Mathematical Society at
+      https://www.mat.uc.pt/~jmurb/publ.html
+  - title: Regularity for degenerate two-phase free boundary problems
+    authors: [Raimundo Leitão, Olivaine S. de Queiroz, Eduardo V. Teixeira]
+    type: paper
+    relationship: background
+    id: https://doi.org/10.1016/j.anihpc.2014.03.004
+    note: The manuscript cites this work for the two harmonic replacement estimates. Lean proves both here.
+
+related_formalizations:
+  - id: https://github.com/sobral-aelson/borderline-degenerate-lean/tree/93fbea6d4e988b8c0703a4e27575ca0a3335aa57
+    relationship: adapts
+    note: The 86 ASU modules include Sobolev and harmonic estimates adapted to include dimension one.
+  - id: Qualitative-to-quantitative regularity for degenerate equations
+    relationship: builds-on
+    note: ASU/Background/STU contains material from this Lean development through the ASU library.
+  - id: https://github.com/lean-dojo/PDEAtlas
+    relationship: adapts
+    note: NOTICE.md identifies the revisions used for weak Hessians and translation estimates.
+  - id: https://github.com/scottnarmstrong/DeGiorgi/tree/4c1b3077d3782b24065184df4ba59501b2e56fc7
+    relationship: builds-on
+    note: The Campanato estimates inform the differentiation argument on balls in ASU.
+
+status:
+  scope: >-
+    The ten compared declarations cover all eight numbered results, including
+    two parts of Remark 3.2 and a stronger local form of Theorem 5.1. The
+    library also proves the negative-power application and logarithmic moment
+    estimates. The comparison omits these additional proofs. The geometric
+    motivation, refinements after Remark 3.2, lower bound for the barrier cost
+    and exploratory arguments in Section 5 are outside the formalized scope.
+    No unresolved mathematical gap is known in the selected results. No
+    independent claim of novelty is made.
+  comparison: >-
+    Challenge.lean deliberately leaves ten proofs open for comparison. These
+    holes are excluded from the counts below. Solution.lean proves each of the ten
+    SurfaceEnergies.Palomar theorems by applying its proved namesake in
+    SurfaceEnergies, with no dependency on Challenge.lean. The two modules
+    reproduce the same 21 definitions in the comparison namespace so that
+    Lean generates matching names for auxiliary proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: manual
+      tool_setup: Aelson Sobral selected the scope and approved the mathematical interfaces and conventions.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents translated the manuscript, wrote and revised Lean proofs,
+        ran build, axiom and kernel checks, and prepared the blueprint and submission.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Separate agents reviewed definitions, theorem statements, proof dependencies and release files.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Aelson Sobral reviewed the mathematical choices. The separate agent audits
+    checked correspondence with the manuscript and the approved interpretations.
+    No independent human peer review of the Lean proofs is claimed.
+
+fidelity:
+  divergences: >-
+    The nine grouped deviations in docs/ERRATA-AND-DEVIATIONS.md concern
+    conventions, stronger local estimates and proof details. Local comparison
+    uses relatively compact open subsets, including when global energy is
+    infinite. Theorem 3.1 uses the interior gradient norm and Theorem 5.2 the
+    interior function norm, both on the three-quarter ball. The sequence in
+    Remark 3.1 retains its global hypothesis. The proof handles tangent balls
+    via extended oscillation and justifies the scaled equation at the cutoff
+    even for contact sets of positive measure. No erratum has been identified.
+
+alignment:
+  namespace: SurfaceEnergies.Palomar
+  conventions: >-
+    In every dimension n ≥ 1, B(s) denotes the open ball centered at zero of
+    radius s. A local minimizer u belongs to H¹ locally with weak gradient Du.
+    On each relatively compact open set U, the integral of |Du|²/2 + σ(u)
+    is finite and no larger than that for any H¹ competitor v of either sign
+    with v − u in H¹₀(U). Competitor energies may be extended real, with
+    measurable density up to null sets and no infinity minus infinity.
+    All minimizers below are nonnegative almost everywhere. Pointwise bounds
+    hold for a continuous representative on the indicated region.
+  statements:
+    - source: Lemma 2.1
+      lean: SurfaceEnergies.Palomar.replacement_energy_identity
+      note: >-
+        For R > 0 and ψ in H¹(B(R)), there is a unique weakly harmonic h with
+        h − ψ in H¹₀(B(R)). The squared L² norm of Dψ − Dh equals the squared
+        L² norm of Dψ minus that of Dh on the same ball.
+    - source: Lemma 2.2
+      lean: SurfaceEnergies.Palomar.oscillation_decay
+      note: >-
+        With the same data and replacement, write E(s) for the integral over
+        B(s) of the squared deviation of Dψ from its mean there. For 0 < β < 1,
+        E(r) ≤ C(n,β) ((r/R)^(n+2β) E(R) + ‖Dψ − Dh‖²₂) for every 0 < r ≤ R,
+        with the last norm on B(R).
+    - source: Theorem 3.1
+      lean: SurfaceEnergies.Palomar.universal_regularity
+      note: >-
+        Fix 0 < p < 2. Assume σ ≥ 0, zero on nonpositive inputs and nonincreasing
+        on positive inputs, with b = ∫₀¹ σ(t)t^(p−1) dt finite. This includes
+        bounded potentials. For every local minimizer on B(1), the oscillation
+        between any two points in B(1/4) is at most the four-term modulus (3.2)
+        at their distance times C(n,p)(1 + ‖Du‖₂), with the norm on B(3/4)
+        and zero modulus at distance zero.
+    - source: Remark 3.1
+      lean: SurfaceEnergies.Palomar.holder_and_precompact
+      note: >-
+        Under Theorem 3.1's assumptions, (3.2) is bounded by C(n,p)(1 + √b)√r
+        for 0 < r ≤ 1. The half-Hölder constant on B(1/4) is finite, bounded by
+        C(n,p)(1 + √b)(1 + ‖Du‖₂) when the norm on B(1) is finite. For a sequence
+        with common p and uniformly bounded sum of the H¹(B(1)) norm and b,
+        continuous representatives have compact closure for local uniform
+        convergence on B(1).
+    - source: Remark 3.2
+      lean: SurfaceEnergies.Palomar.exponent_range
+      note: >-
+        For p > 0, t^(p−1) is integrable on (0,1). For p < 2 in this range,
+        the weight (3.3) is nonincreasing on (0,1) for every admissible σ.
+        For the same 0 < p < 2, on every B(R), R > 0, the barrier (R − |x|)^min(1/p,1) belongs to H¹₀.
+        Adding it to the unique harmonic replacement of any H¹ datum gives
+        an H¹ competitor with the same trace.
+    - source: Remark 3.2, necessity for this barrier
+      lean: SurfaceEnergies.Palomar.barrier_not_mem
+      note: For every p ≥ 2 and R > 0 this particular barrier has no H¹ representative on B(R).
+    - source: Theorem 5.1
+      lean: SurfaceEnergies.Palomar.no_linear_growth
+      note: >-
+        For the Section 5 results, σ(t) = log(1/t) for 0 < t < 1 and zero elsewhere.
+        Let u be a local minimizer on a bounded smooth domain Ω, nonzero on a
+        set of positive measure. For a continuous representative f on Ω, let
+        F be the boundary of its positivity set inside Ω. At each x₀ in F,
+        no L > 0 bounds f(x) by L dist(x,F) throughout Ω ∩ B(x₀,1/2).
+        The assertion allows an empty F.
+    - source: Theorem 5.1, local strengthening
+      lean: SurfaceEnergies.Palomar.unbounded_free_boundary_ratio
+      note: >-
+        Under the same assumptions, every neighborhood of every x₀ in F contains
+        positive points of Ω at positive distance from F with f(x)/dist(x,F)
+        arbitrarily large.
+    - source: Lemma 5.1
+      lean: SurfaceEnergies.Palomar.small_or_bounded_gradient
+      note: >-
+        There are dimensional constants ε,C > 0 such that for 0 < r ≤ 1/2,
+        a > 0 and (r/a)² log(e/r) ≤ ε, every local minimizer v in B(1) for
+        the potential t ↦ (r/a)² σ(at), with 0 ≤ v ≤ 1 almost everywhere, has
+        a continuous representative on B(1/8). On that ball, either its values
+        are at most 1/8 or the essential supremum of |Dv| is at most C.
+    - source: Theorem 5.2
+      lean: SurfaceEnergies.Palomar.log_lipschitz
+      note: >-
+        For every local minimizer in B(1) with the truncated logarithmic
+        potential, any two points in B(1/2) at distance r > 0 have values
+        differing by at most C(n)(1 + ‖u‖₂) r log(e/r), with the norm on
+        B(3/4). The modulus is zero on the diagonal.

@@ -1,8 +1,11 @@
 # On the regularity of minimizers arising from singular minimal surface-like energies
 
+[![Verify](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/verify.yml)
+[![Comparator](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/comparator.yml/badge.svg)](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/comparator.yml)
+
 A Lean 4 formalization by **Aelson Sobral** of the paper by **Aelson Sobral, Eduardo V. Teixeira and José Miguel Urbano**.
 
-[Blueprint (PDF)](blueprint/blueprint.pdf) · [Offline reader](blueprint/blueprint.html) · [Theorems](#from-the-paper-to-lean) · [Build and verify](#build-and-verify) · [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
+[Blueprint (PDF)](blueprint/blueprint.pdf) · [Offline reader](blueprint/blueprint.html) · [Theorems](#from-the-paper-to-lean) · [Build and verify](#build-and-verify) · [Palomar comparison](#palomar-comparison) · [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
 
 How fast can a minimizer grow away from its zero set when the potential becomes singular near zero? Consider the energy
 
@@ -85,11 +88,34 @@ python3 -B scripts/verify.py --replay
 python3 -B blueprint/build.py --check
 ```
 
-1. The [verifier](scripts/verify.py) checks release inputs, dependency revisions, compiled modules and proof references. It audits all **1,016 declarations**, including private ones. The proofs use only `propext`, `Classical.choice` and `Quot.sound`. There are no placeholders or added axioms. The [interface tests](tests/Interfaces.lean) check the equations for 16 definitions and eight imported background notions, plus all 28 theorem types.
+1. The [verifier](scripts/verify.py) checks release inputs, dependency revisions, compiled modules and proof references. It audits all **1,016 declarations**, including private ones. The proofs use only `propext`, `Classical.choice` and `Quot.sound`. The two libraries contain no placeholders or added axioms. The [interface tests](tests/Interfaces.lean) check the equations for 16 definitions and eight imported background notions, plus all 28 theorem types.
 2. The separate replay runs Lean’s `leanchecker` with one worker. It requires each of the 282 modules exactly once and checks for changes to its inputs. Lean and the compiled external dependencies are trusted. This step can take several minutes.
 3. The blueprint check compares both editions with the [declaration index](blueprint/lean_decls) and public Lean sources. Only [regeneration](blueprint/README.md) requires TeX and Node.js.
 
 The [ASU library](ASU) supplies Sobolev and harmonic estimates from the formalization of *Borderline regularity for degenerate variational problems with nondifferentiable potentials*. Its 86 selected modules are included here. No second research repository is needed.
+
+## Palomar comparison
+
+The [Comparator configuration](comparator.json) selects ten statements covering all eight numbered results. Remark 3.2 has two parts. Theorem 5.1 includes both the paper's half-ball assertion and the [stronger result in every neighborhood](SurfaceEnergies/Supporting/UnboundedFreeBoundaryRatio.lean). The [metadata](formalization.yaml) describes the hypotheses, source correspondence, conventions and review.
+
+[Challenge.lean](Challenge.lean) imports only Mathlib. Its ten deliberate `by sorry` bodies mark the statements to check. [Solution.lean](Solution.lean) proves each statement by applying the corresponding library theorem. Both modules give the same 21 definitions in the `SurfaceEnergies.Palomar` namespace and its `ASU` subnamespace. They compile separately and share declaration names, so import **only one** at a time. Neither is part of the default build.
+
+After building the libraries, run the following checks with Python 3.10 or later and [PyYAML](https://pypi.org/project/PyYAML/) installed.
+
+```sh
+lake build Challenge Solution
+python3 -B scripts/check_submission.py
+```
+
+The ten warnings in Challenge are expected. The [submission check](scripts/check_submission.py) compares the signatures with the source files, checks selected metadata fields and asks Lean to verify all 21 definition equalities and the axioms of the ten proofs.
+
+On Linux with Bubblewrap and user namespaces available, run the sandboxed comparison from the repository root.
+
+```sh
+PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator.json
+```
+
+The manual [Verify workflow](.github/workflows/verify.yml) runs the library checks, kernel replay, blueprint checks and submission checks. The manual [Comparator workflow](.github/workflows/comparator.yml) also requires con-ron and NanoDa to accept the proof export. [Palomar](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) runs its own verification and editorial review.
 
 ## Citation and license
 
