@@ -77,8 +77,10 @@ def metadata(targets):
     require(meta['version'] == 'v0.4' and project['license'] == 'Apache-2.0' and
             sha(ROOT / 'LICENSE') == 'b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1',
             'Check metadata version or license')
-    require(project['authors'] == project['responsible_maintainers'] == ['Aelson Sobral']
-            and project['name'].strip() and project['description'].strip(), 'Check project details')
+    authors = ['Aelson Sobral', 'Eduardo V. Teixeira', 'José Miguel Urbano']
+    require(project['authors'] == authors, 'Check formalization authors and order')
+    require(project['responsible_maintainers'] == ['Aelson Sobral'], 'Check sole maintainer')
+    require(project['name'].strip() and project['description'].strip(), 'Check project details')
     require(meta['classification']['arxiv'] == ['math.AP', 'math.OC'] and
             meta['classification']['msc2020'] == ['49N60', '49Q05', '35R35', '35A21'],
             'Check subject classifications')

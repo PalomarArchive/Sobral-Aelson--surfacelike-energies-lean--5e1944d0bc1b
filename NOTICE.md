@@ -1,6 +1,8 @@
 # Acknowledgements and notices
 
-Aelson Sobral developed the Lean formalization and blueprint of *On the regularity of minimizers arising from singular minimal surface-like energies*, a paper by Aelson Sobral, Eduardo V. Teixeira and José Miguel Urbano. The original software and blueprint are available under the [Apache License, Version 2.0](LICENSE). The mathematical papers and their figures retain their own rights. The manuscript is not distributed here.
+Aelson Sobral, Eduardo V. Teixeira and José Miguel Urbano are the authors of *On the regularity of minimizers arising from singular minimal surface-like energies* and its Lean 4 formalization. Aelson Sobral is the sole maintainer of the formalization and the author of the blueprint.
+
+The original software and blueprint are available under the [Apache License, Version 2.0](LICENSE). The mathematical papers and their figures retain their own rights. The manuscript is not distributed here.
 
 ## The ASU library
 

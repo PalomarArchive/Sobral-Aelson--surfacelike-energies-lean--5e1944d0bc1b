@@ -2,7 +2,7 @@ version: v0.4
 
 project:
   name: On the regularity of minimizers arising from singular minimal surface-like energies
-  authors: [Aelson Sobral]
+  authors: [Aelson Sobral, Eduardo V. Teixeira, José Miguel Urbano]
   responsible_maintainers: [Aelson Sobral]
   license: Apache-2.0
   description: >-
@@ -31,9 +31,10 @@ sources:
     location: Sections 2–5
     author_endorsement: participated
     note: >-
-      Aelson Sobral participated as formalizer. The hash identifies the
-      manuscript used for numbering and statements, which is excluded from
-      this repository. José Miguel Urbano lists the paper as forthcoming in
+      The paper and the Lean formalization share the same three authors.
+      Aelson Sobral is the sole maintainer of the formalization. The hash
+      identifies the manuscript used for numbering and statements. The
+      manuscript is excluded from this repository. José Miguel Urbano lists the paper as forthcoming in
       Transactions of the American Mathematical Society at
       https://www.mat.uc.pt/~jmurb/publ.html
   - title: Regularity for degenerate two-phase free boundary problems

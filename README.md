@@ -3,7 +3,9 @@
 [![Verify](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/verify.yml/badge.svg)](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/verify.yml)
 [![Comparator](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/comparator.yml/badge.svg)](https://github.com/Sobral-Aelson/surfacelike-energies-lean/actions/workflows/comparator.yml)
 
-A Lean 4 formalization by **Aelson Sobral** of the paper by **Aelson Sobral, Eduardo V. Teixeira and José Miguel Urbano**.
+**Aelson Sobral, Eduardo V. Teixeira and José Miguel Urbano** are the authors of the paper and its Lean 4 formalization.
+
+Aelson Sobral is the sole maintainer of the formalization.
 
 [Blueprint (PDF)](blueprint/blueprint.pdf) · [Offline reader](blueprint/blueprint.html) · [Theorems](#from-the-paper-to-lean) · [Build and verify](#build-and-verify) · [Palomar comparison](#palomar-comparison) · [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md)
 
